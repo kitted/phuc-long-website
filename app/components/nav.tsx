@@ -92,7 +92,7 @@ export const Navigation: React.FC = () => {
           </Link>
 
           {/* Desktop */}
-          <div className="hidden md:flex items-center" style={{ gap: "11px" }}>
+          <div className="hidden lg:flex items-center" style={{ gap: "9px" }}>
             {navigation?.map((item, i) => {
               const isActive =
                 pathName === item.href || pathName.startsWith(item.href + "/");
@@ -124,8 +124,10 @@ export const Navigation: React.FC = () => {
 
           {/* Mobile Toggle */}
           <button
-            className={`${getTextColor()} md:hidden`}
+            className={`${getTextColor()} lg:hidden`}
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? "Đóng menu" : "Mở menu"}
+            aria-expanded={isMenuOpen}
           >
             {isMenuOpen ? (
               <X className="w-6 h-6" />
@@ -138,7 +140,7 @@ export const Navigation: React.FC = () => {
         {/* Mobile Menu */}
         {isMenuOpen && (
           <div
-            className="fixed inset-0 z-40 md:hidden" // overlay tối
+            className="fixed inset-0 z-40 lg:hidden" // overlay tối
             onClick={() => setIsMenuOpen(false)} // click ngoài menu thì đóng
           >
             <div

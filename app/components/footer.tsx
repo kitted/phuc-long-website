@@ -66,6 +66,11 @@ export default function Footer() {
                     </Link>
                   </li>
                   <li>
+                    <Link href="/recruitment" className="hover:underline">
+                      Tuyển dụng
+                    </Link>
+                  </li>
+                  <li>
                     <Link href="/contact" className="hover:underline">
                       Góp ý - phản hồi
                     </Link>

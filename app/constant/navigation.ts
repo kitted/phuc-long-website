@@ -4,5 +4,6 @@ export const navigation = [
   { name: "Sản Phẩm", href: "/product" },
   { name: "Kỹ Thuật", href: "/technique" },
   { name: "Tin Tức", href: "/news" },
+  { name: "Tuyển Dụng", href: "/recruitment" },
   { name: "Liên Hệ", href: "/contact" },
 ];
