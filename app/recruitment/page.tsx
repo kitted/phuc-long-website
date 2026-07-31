@@ -15,6 +15,7 @@ import {
   FileText,
   Globe2,
   GraduationCap,
+  Mail,
   MapPin,
   Megaphone,
   MessageCircle,
@@ -134,6 +135,8 @@ const jobs: Job[] = [
 
 const jdDownloadUrl =
   "/downloads/JD-Tuyen-dung-Phuc-Long-Sale-Thi-Truong-va-Sale-Online.docx";
+const applicationEmailUrl =
+  "mailto:phuclonglink@gmail.com?subject=Ứng%20tuyển%20Phúc%20Long%20-%20%5BTÊN%20VỊ%20TRÍ%5D%20-%20%5BHỌ%20TÊN%5D&body=Kính%20gửi%20NPP%20Phúc%20Long%2C%0A%0ATôi%20gửi%20CV%20ứng%20tuyển%20vị%20trí%3A%20%5BTÊN%20VỊ%20TRÍ%5D.%0A%0AHọ%20và%20tên%3A%20%5BHỌ%20TÊN%5D%0ASố%20điện%20thoại%3A%20%5BSỐ%20ĐIỆN%20THOẠI%5D%0A%0ATrân%20trọng.";
 
 const applicationDeadline = new Date("2026-08-20T23:59:59+07:00").getTime();
 
@@ -164,9 +167,11 @@ function BulletList({
 
 export default function RecruitmentPage() {
   const [darkMode, setDarkMode] = useState(false);
+  const [hasMounted, setHasMounted] = useState(false);
   const [remainingTime, setRemainingTime] = useState<number | null>(null);
 
   useEffect(() => {
+    setHasMounted(true);
     const syncTheme = () => setDarkMode(localStorage.getItem("theme") === "dark");
     syncTheme();
     window.addEventListener("themeChange", syncTheme);
@@ -229,7 +234,7 @@ export default function RecruitmentPage() {
                     </p>
                   </div>
 
-                  {remainingTime === 0 ? (
+                  {hasMounted && remainingTime === 0 ? (
                     <div className="rounded-xl bg-black/20 px-7 py-5 text-center">
                       <p className="text-xl font-extrabold uppercase">
                         Đã hết hạn ứng tuyển
@@ -252,7 +257,9 @@ export default function RecruitmentPage() {
                           className="min-w-0 rounded-xl border border-white/20 bg-black/20 px-2 py-3 text-center backdrop-blur-sm sm:min-w-[76px] sm:px-4"
                         >
                           <span className="block text-2xl font-black tabular-nums sm:text-3xl">
-                            {String(value ?? 0).padStart(2, "0")}
+                            {hasMounted && countdown
+                              ? String(value ?? 0).padStart(2, "0")
+                              : "--"}
                           </span>
                           <span className="mt-1 block text-[10px] font-bold uppercase tracking-wider text-white/70 sm:text-xs">
                             {label as string}
@@ -283,6 +290,13 @@ export default function RecruitmentPage() {
                 </p>
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <a
+                    href={applicationEmailUrl}
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+                  >
+                    <Mail className="h-5 w-5" />
+                    Gửi CV qua Gmail
+                  </a>
+                  <a
                     href="#vi-tri-tuyen-dung"
                     className="inline-flex items-center justify-center gap-2 rounded-md bg-black px-6 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-emerald-600 dark:bg-white dark:text-black dark:hover:bg-emerald-400"
                   >
@@ -292,7 +306,7 @@ export default function RecruitmentPage() {
                   <a
                     href={jdDownloadUrl}
                     download
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+                    className="inline-flex items-center justify-center gap-2 rounded-md border border-current px-6 py-3.5 font-bold transition hover:bg-current/5"
                   >
                     <Download className="h-5 w-5" />
                     Tải JD tuyển dụng (Word)
@@ -339,6 +353,13 @@ export default function RecruitmentPage() {
                     );
                   })}
                 </div>
+                <a
+                  href={applicationEmailUrl}
+                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-4 text-center font-extrabold text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+                >
+                  <Mail className="h-5 w-5" />
+                  Gửi CV: phuclonglink@gmail.com
+                </a>
                 <div className={`mt-6 flex items-center gap-3 border-t pt-5 text-sm ${mutedText} ${darkMode ? "border-white/10" : "border-black/10"}`}>
                   <div className="grid w-full gap-3 sm:grid-cols-2">
                     <div className="flex items-center gap-3">
@@ -516,7 +537,7 @@ export default function RecruitmentPage() {
                     Gửi CV hoặc thông tin cá nhân, kinh nghiệm làm việc và số
                     điện thoại qua Zalo/Facebook của NPP Phúc Long.
                   </p>
-                  <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+                  <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                     <a
                       href="https://zalo.me/3648225468408384638"
                       target="_blank"
@@ -525,6 +546,13 @@ export default function RecruitmentPage() {
                     >
                       <MessageCircle className="h-5 w-5" />
                       Gửi hồ sơ qua Zalo
+                    </a>
+                    <a
+                      href={applicationEmailUrl}
+                      className="inline-flex items-center justify-center gap-2 rounded-md bg-white px-6 py-3.5 font-bold text-black transition hover:-translate-y-0.5"
+                    >
+                      <Mail className="h-5 w-5" />
+                      Gửi CV qua Email
                     </a>
                     <a
                       href="tel:0939449861"
