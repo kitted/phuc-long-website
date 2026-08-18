@@ -8,6 +8,9 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import ProductImages from "./productImages";
+import { ShoppingCart } from "lucide-react";
+import { useCart } from "@/app/context/cartContext";
+import { isMongoObjectId } from "@/app/lib/commerce";
 
 type ProductDetailProps = {
   product: Record<string, any>;
@@ -19,6 +22,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [darkMode, setDarkMode] = useState(false);
   const [isContactOpen, setIsContactOpen] = useState(false);
+  const { addItem } = useCart();
 
   // 🔍 Zoom & hover state
   const [isDesktop, setIsDesktop] = useState(false);
@@ -243,7 +247,11 @@ export default function ProductDetail({ product }: ProductDetailProps) {
 
           {/* Giá */}
           <div className="flex items-center gap-4">
-            {product.discountPrice ? (
+            {typeof product.price !== "number" ? (
+              <span className="text-2xl font-bold text-blue-600">
+                {product.priceLabel || "Liên hệ báo giá"}
+              </span>
+            ) : product.discountPrice ? (
               <>
                 <span className="text-2xl font-bold text-red-500">
                   {product.discountPrice.toLocaleString("vi-VN")}₫
@@ -260,10 +268,10 @@ export default function ProductDetail({ product }: ProductDetailProps) {
           </div>
 
           {/* Số lượng tồn */}
-          {product.stock && (
+          {(product.stock || product.stockLabel) && (
             <div>
               <span className="font-semibold">Tồn kho:</span>{" "}
-              <span>{product.stock}</span>
+              <span>{product.stock || product.stockLabel}</span>
             </div>
           )}
 
@@ -304,12 +312,23 @@ export default function ProductDetail({ product }: ProductDetailProps) {
           )}
 
           {/* CTA */}
-          <button
-            onClick={() => setIsContactOpen(true)}
-            className={`hover:bg-blue-800 ${textColor2} ${containerBg2} font-extrabold text-lg px-8 py-4 rounded-lg shadow-lg transition w-full`}
-          >
-            Liên hệ đặt hàng ngay
-          </button>
+          <div className="grid gap-3 sm:grid-cols-2">
+            <button
+              onClick={() => addItem(product)}
+              disabled={!isMongoObjectId(String(product.id || ""))}
+              title={!isMongoObjectId(String(product.id || "")) ? "Sản phẩm chưa được đồng bộ với hệ thống đặt hàng" : undefined}
+              className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-blue-600 px-6 py-4 text-lg font-extrabold text-white shadow-lg transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:bg-gray-400"
+            >
+              <ShoppingCart className="h-5 w-5" />
+              Thêm vào giỏ
+            </button>
+            <button
+              onClick={() => setIsContactOpen(true)}
+              className={`hover:bg-blue-800 ${textColor2} ${containerBg2} font-extrabold text-lg px-6 py-4 rounded-lg shadow-lg transition w-full`}
+            >
+              Liên hệ tư vấn
+            </button>
+          </div>
         </div>
       </div>
 
@@ -400,10 +419,8 @@ export default function ProductDetail({ product }: ProductDetailProps) {
 
             <div className="space-y-3 mt-2">
               {/* Gọi điện thoại */}
-              <a href="tel:0939449861" className="block">
-                <button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg">
-                  📞 Gọi: 0939 449 861
-                </button>
+              <a href="tel:0939449861" className="block w-full rounded-lg bg-blue-600 py-3 text-center font-semibold text-white hover:bg-blue-700">
+                📞 Gọi: 0939 449 861
               </a>
 
               {/* Zalo OA – anh đổi đúng link OA của mình vào đây */}
@@ -411,11 +428,9 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                 href="https://zalo.me/0939449861" // 👉 thay bằng link Zalo OA chính thức
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block"
+                className="block w-full rounded-lg bg-sky-600 py-3 text-center font-semibold text-white hover:bg-sky-700"
               >
-                <button className="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 rounded-lg">
-                  💬 Nhắn Zalo OA Phúc Long
-                </button>
+                💬 Nhắn Zalo OA Phúc Long
               </a>
             </div>
 

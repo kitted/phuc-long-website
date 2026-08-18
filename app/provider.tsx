@@ -1,12 +1,16 @@
 "use client";
-import { ToastContainer } from "react-toastify";
+import { CartProvider } from "./context/cartContext";
+import CartDrawer from "./components/cartDrawer";
+import { CustomerSessionProvider } from "./context/customerSessionContext";
 // import "react-toastify/dist/ReactToastify.css";
 
 export function Providers({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      {/* <ToastContainer /> */}
-      {children}
-    </>
+    <CustomerSessionProvider>
+      <CartProvider>
+        {children}
+        <CartDrawer />
+      </CartProvider>
+    </CustomerSessionProvider>
   );
 }

@@ -2,9 +2,11 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
-import { Menu, X, Sun, Moon } from "lucide-react";
+import { Menu, X, Sun, Moon, ShoppingBag, User } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { navigation } from "@/app/constant/navigation";
+import { useCart } from "@/app/context/cartContext";
+import { useCustomerSession } from "@/app/context/customerSessionContext";
 
 export const Navigation: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
@@ -13,6 +15,8 @@ export const Navigation: React.FC = () => {
   const [isIntersecting, setIntersecting] = useState(true);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [darkMode, setDarkMode] = useState(false);
+  const { itemCount, setIsOpen: setCartOpen } = useCart();
+  const { session } = useCustomerSession();
 
   useEffect(() => {
     const storedTheme = localStorage.getItem("theme");
@@ -120,21 +124,51 @@ export const Navigation: React.FC = () => {
                 <Moon className="w-5 h-5" />
               )}
             </button>
+            <button
+              onClick={() => setCartOpen(true)}
+              className={`relative flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${darkMode ? "border-white text-white hover:bg-white hover:text-black" : "border-black text-black hover:bg-black hover:text-white"}`}
+              aria-label={`Mở giỏ hàng, ${itemCount} sản phẩm`}
+            >
+              <ShoppingBag className="h-5 w-5" />
+              {itemCount > 0 && <span className="absolute -right-2 -top-2 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">{itemCount}</span>}
+            </button>
+            <Link
+              href="/customer"
+              className={`relative flex h-10 w-10 items-center justify-center rounded-full border transition-colors ${darkMode ? "border-white text-white hover:bg-white hover:text-black" : "border-black text-black hover:bg-black hover:text-white"}`}
+              aria-label={session ? `Hồ sơ khách hàng ${session.customer.name}` : "Xác minh khách hàng"}
+              title={session ? session.customer.name : "Khách hàng"}
+            >
+              <User className="h-5 w-5" />
+              {session && <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-blue-500" />}
+            </Link>
           </div>
 
-          {/* Mobile Toggle */}
-          <button
-            className={`${getTextColor()} lg:hidden`}
-            onClick={() => setIsMenuOpen(!isMenuOpen)}
-            aria-label={isMenuOpen ? "Đóng menu" : "Mở menu"}
-            aria-expanded={isMenuOpen}
-          >
-            {isMenuOpen ? (
-              <X className="w-6 h-6" />
-            ) : (
-              <Menu className="w-6 h-6" />
-            )}
-          </button>
+          <div className="flex items-center gap-3 lg:hidden">
+            <Link
+              href="/customer"
+              className={`relative flex h-10 w-10 items-center justify-center rounded-full border ${getTextColor()}`}
+              aria-label={session ? `Hồ sơ khách hàng ${session.customer.name}` : "Xác minh khách hàng"}
+            >
+              <User className="h-5 w-5" />
+              {session && <span className="absolute -right-1 -top-1 h-3 w-3 rounded-full border-2 border-white bg-blue-500" />}
+            </Link>
+            <button
+              onClick={() => setCartOpen(true)}
+              className={`relative flex h-10 w-10 items-center justify-center rounded-full border ${getTextColor()}`}
+              aria-label={`Mở giỏ hàng, ${itemCount} sản phẩm`}
+            >
+              <ShoppingBag className="h-5 w-5" />
+              {itemCount > 0 && <span className="absolute -right-2 -top-2 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-red-600 px-1 text-[10px] font-bold text-white">{itemCount}</span>}
+            </button>
+            <button
+              className={`flex h-10 w-10 items-center justify-center ${getTextColor()}`}
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              aria-label={isMenuOpen ? "Đóng menu" : "Mở menu"}
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
         </div>
 
         {/* Mobile Menu */}

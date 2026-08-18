@@ -153,7 +153,7 @@ function BulletList({
         <li key={item} className="flex items-start gap-3 leading-7">
           <span
             className={`mt-1.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-              muted ? "bg-current/10" : "bg-emerald-500/10 text-emerald-500"
+              muted ? "bg-current/10" : "bg-blue-500/10 text-blue-500"
             }`}
           >
             <Check className="h-3.5 w-3.5" />
@@ -214,7 +214,7 @@ export default function RecruitmentPage() {
           <section className="relative overflow-hidden px-5 pb-20 pt-[150px] sm:px-8 lg:pb-28 lg:pt-[180px]">
             <div
               className={`absolute -right-32 top-16 h-96 w-96 rounded-full blur-3xl ${
-                darkMode ? "bg-emerald-500/10" : "bg-emerald-500/15"
+                darkMode ? "bg-blue-500/10" : "bg-blue-500/15"
               }`}
             />
             <div className="relative mx-auto grid max-w-7xl items-end gap-12 lg:grid-cols-[1.2fr_.8fr]">
@@ -272,7 +272,7 @@ export default function RecruitmentPage() {
               </div>
 
               <div>
-                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-2 text-sm font-semibold text-emerald-600 dark:text-emerald-400">
+                <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-blue-500/30 bg-blue-500/10 px-4 py-2 text-sm font-semibold text-blue-600 dark:text-blue-400">
                   <Sparkles className="h-4 w-4" />
                   Phúc Long đang tìm đồng đội
                 </div>
@@ -281,7 +281,7 @@ export default function RecruitmentPage() {
                 </p>
                 <h1 className="max-w-4xl font-display text-5xl leading-[1.02] sm:text-6xl lg:text-7xl">
                   Cùng làm. Cùng phát triển.{" "}
-                  <span className="text-emerald-500">Cùng tạo kết quả.</span>
+                  <span className="text-blue-500">Cùng tạo kết quả.</span>
                 </h1>
                 <p className={`mt-7 max-w-2xl text-lg leading-8 ${mutedText}`}>
                   Cơ hội phát triển nghề nghiệp trong ngành phụ tùng – dầu nhớt
@@ -291,14 +291,14 @@ export default function RecruitmentPage() {
                 <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                   <a
                     href={applicationEmailUrl}
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-emerald-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-blue-500 px-6 py-3.5 font-bold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 hover:bg-blue-600"
                   >
                     <Mail className="h-5 w-5" />
                     Gửi CV qua Gmail
                   </a>
                   <a
                     href="#vi-tri-tuyen-dung"
-                    className="inline-flex items-center justify-center gap-2 rounded-md bg-black px-6 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-emerald-600 dark:bg-white dark:text-black dark:hover:bg-emerald-400"
+                    className="inline-flex items-center justify-center gap-2 rounded-md bg-black px-6 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-blue-600 dark:bg-white dark:text-black dark:hover:bg-blue-400"
                   >
                     Xem vị trí tuyển dụng
                     <ArrowRight className="h-4 w-4" />
@@ -326,8 +326,8 @@ export default function RecruitmentPage() {
                     Đang tuyển
                   </span>
                   <span className="flex h-3 w-3">
-                    <span className="absolute inline-flex h-3 w-3 animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-3 w-3 rounded-full bg-emerald-500" />
+                    <span className="absolute inline-flex h-3 w-3 animate-ping rounded-full bg-blue-400 opacity-75" />
+                    <span className="relative inline-flex h-3 w-3 rounded-full bg-blue-500" />
                   </span>
                 </div>
                 <div className="mt-7 space-y-3">
@@ -339,7 +339,7 @@ export default function RecruitmentPage() {
                         href={`#${job.id}`}
                         className={`group flex items-center gap-4 rounded-xl p-4 transition hover:-translate-y-0.5 ${softTheme}`}
                       >
-                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-emerald-500 text-white">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-blue-500 text-white">
                           <Icon className="h-5 w-5" />
                         </span>
                         <span className="min-w-0 flex-1">
@@ -355,7 +355,7 @@ export default function RecruitmentPage() {
                 </div>
                 <a
                   href={applicationEmailUrl}
-                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-emerald-500 px-5 py-4 text-center font-extrabold text-white shadow-lg shadow-emerald-500/20 transition hover:-translate-y-0.5 hover:bg-emerald-600"
+                  className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-blue-500 px-5 py-4 text-center font-extrabold text-white shadow-lg shadow-blue-500/20 transition hover:-translate-y-0.5 hover:bg-blue-600"
                 >
                   <Mail className="h-5 w-5" />
                   Gửi CV: phuclonglink@gmail.com
@@ -363,11 +363,11 @@ export default function RecruitmentPage() {
                 <div className={`mt-6 flex items-center gap-3 border-t pt-5 text-sm ${mutedText} ${darkMode ? "border-white/10" : "border-black/10"}`}>
                   <div className="grid w-full gap-3 sm:grid-cols-2">
                     <div className="flex items-center gap-3">
-                      <MapPin className="h-4 w-4 shrink-0 text-emerald-500" />
+                      <MapPin className="h-4 w-4 shrink-0 text-blue-500" />
                       Cần Thơ và các tỉnh miền Tây
                     </div>
                     <div className="flex items-center gap-3">
-                      <CalendarDays className="h-4 w-4 shrink-0 text-emerald-500" />
+                      <CalendarDays className="h-4 w-4 shrink-0 text-blue-500" />
                       <span>
                         Nhận hồ sơ:{" "}
                         <time dateTime="2026-07-30">30/07/2026</time>
@@ -391,7 +391,7 @@ export default function RecruitmentPage() {
                 const FeatureIcon = Icon as typeof Users;
                 return (
                   <div key={title as string} className="flex gap-4">
-                    <FeatureIcon className="mt-1 h-6 w-6 shrink-0 text-emerald-500" />
+                    <FeatureIcon className="mt-1 h-6 w-6 shrink-0 text-blue-500" />
                     <div>
                       <h2 className="font-bold">{title as string}</h2>
                       <p className={`mt-2 leading-7 ${mutedText}`}>{copy as string}</p>
@@ -405,7 +405,7 @@ export default function RecruitmentPage() {
           <section id="vi-tri-tuyen-dung" className="scroll-mt-28 px-5 py-20 sm:px-8 lg:py-28">
             <div className="mx-auto max-w-7xl">
               <div className="mb-12 max-w-2xl">
-                <p className="text-sm font-bold uppercase tracking-[0.22em] text-emerald-500">
+                <p className="text-sm font-bold uppercase tracking-[0.22em] text-blue-500">
                   Vị trí đang mở
                 </p>
                 <h2 className="mt-4 font-display text-4xl sm:text-5xl">
@@ -429,7 +429,7 @@ export default function RecruitmentPage() {
                       <header className={`p-6 sm:p-9 lg:p-12 ${softTheme}`}>
                         <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
                           <div className="flex items-start gap-5">
-                            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-emerald-500 text-white">
+                            <span className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl bg-blue-500 text-white">
                               <JobIcon className="h-7 w-7" />
                             </span>
                             <div>
@@ -445,7 +445,7 @@ export default function RecruitmentPage() {
                           <a
                             href={jdDownloadUrl}
                             download
-                            className="inline-flex items-center justify-center gap-2 self-start rounded-md border border-emerald-500 px-5 py-3 font-bold text-emerald-500 transition hover:bg-emerald-500 hover:text-white lg:self-center"
+                            className="inline-flex items-center justify-center gap-2 self-start rounded-md border border-blue-500 px-5 py-3 font-bold text-blue-500 transition hover:bg-blue-500 hover:text-white lg:self-center"
                           >
                             <Download className="h-4 w-4" />
                             Tải JD (Word)
@@ -457,7 +457,7 @@ export default function RecruitmentPage() {
                             const Icon = item.icon;
                             return (
                               <div key={item.label} className={`flex items-center gap-3 rounded-xl p-4 ${cardTheme}`}>
-                                <Icon className="h-5 w-5 shrink-0 text-emerald-500" />
+                                <Icon className="h-5 w-5 shrink-0 text-blue-500" />
                                 <div>
                                   <p className={`text-xs font-semibold uppercase tracking-wider ${mutedText}`}>
                                     {item.label}
@@ -471,35 +471,35 @@ export default function RecruitmentPage() {
                       </header>
 
                       <div className="p-6 sm:p-9 lg:p-12">
-                        <div className={`mb-10 rounded-xl border-l-4 border-emerald-500 p-5 ${softTheme}`}>
+                        <div className={`mb-10 rounded-xl border-l-4 border-blue-500 p-5 ${softTheme}`}>
                           <p className="font-bold">{job.tagline}</p>
                         </div>
 
                         <div className="grid gap-x-12 gap-y-12 lg:grid-cols-2">
                           <section>
                             <div className="mb-5 flex items-center gap-3">
-                              <Target className="h-5 w-5 text-emerald-500" />
+                              <Target className="h-5 w-5 text-blue-500" />
                               <h4 className="text-xl font-bold">Mục tiêu công việc</h4>
                             </div>
                             <BulletList items={job.goals} />
                           </section>
                           <section>
                             <div className="mb-5 flex items-center gap-3">
-                              <BadgeCheck className="h-5 w-5 text-emerald-500" />
+                              <BadgeCheck className="h-5 w-5 text-blue-500" />
                               <h4 className="text-xl font-bold">Yêu cầu</h4>
                             </div>
                             <BulletList items={job.requirements} />
                           </section>
                           <section>
                             <div className="mb-5 flex items-center gap-3">
-                              <Briefcase className="h-5 w-5 text-emerald-500" />
+                              <Briefcase className="h-5 w-5 text-blue-500" />
                               <h4 className="text-xl font-bold">Công việc chính</h4>
                             </div>
                             <BulletList items={job.duties} />
                           </section>
                           <section>
                             <div className="mb-5 flex items-center gap-3">
-                              <Sparkles className="h-5 w-5 text-emerald-500" />
+                              <Sparkles className="h-5 w-5 text-blue-500" />
                               <h4 className="text-xl font-bold">Quyền lợi</h4>
                             </div>
                             <BulletList items={job.benefits} />
@@ -524,7 +524,7 @@ export default function RecruitmentPage() {
           </section>
 
           <section id="ung-tuyen" className="scroll-mt-24 px-5 pb-20 sm:px-8 lg:pb-28">
-            <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-emerald-500 text-white">
+            <div className="mx-auto max-w-7xl overflow-hidden rounded-2xl bg-blue-500 text-white">
               <div className="grid lg:grid-cols-[1fr_.85fr]">
                 <div className="p-7 sm:p-10 lg:p-14">
                   <p className="text-sm font-bold uppercase tracking-[0.22em] text-white/70">

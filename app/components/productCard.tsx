@@ -51,14 +51,9 @@ export default function ProductCardGrid({ products }: any) {
               <p className={`text-sm ${textColor} mt-2 flex-1`}>
                 {product.description}
               </p>
-              <Link
-                href={
-                  `/product/${product.url}` || product.url || "/product/abc"
-                }
-                className={`mt-3 inline-block text-sm font-medium ${textColor} hover:underline`}
-              >
+              <span className={`mt-3 inline-block text-sm font-medium ${textColor} hover:underline`}>
                 {`Xem các sản phẩm ${product.name || "Product"} `} &gt;
-              </Link>
+              </span>
             </div>
           </Link>
         </div>

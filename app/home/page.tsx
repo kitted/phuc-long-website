@@ -1,7 +1,7 @@
 "use client";
 
 import SubLayout from "../subLayout";
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Footer from "../components/footer";
 import Banner from "../components/banner";
 import Marquee from "../components/marquee";
@@ -13,9 +13,16 @@ import PartnerSection from "../components/partner";
 import HorizontalSlider from "../components/horizontalSlider";
 import StoreSlider from "../components/storeSlider";
 import ContactForm from "../components/contact";
-import { productsList } from "../data/listProducts";
 
 export default function Example() {
+  const [categories, setCategories] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch("/api/categories")
+      .then((response) => response.json())
+      .then((result) => setCategories(result.data || []));
+  }, []);
+
   return (
     <>
       <SubLayout>
@@ -31,7 +38,7 @@ export default function Example() {
           />
           <Marquee />
           <ContentText overlayText={"UY TÍN TẠO NÊN THƯƠNG HIỆU"} />
-          <ProductCardGrid products={productsList.slice(0, 9)} />
+          <ProductCardGrid products={categories.slice(0, 9)} />
           <ContentText
             overlayText={
               "CHÚNG TÔI KINH DOANH CÁC SẢN PHẨM CHẤT LƯỢNG VÀ GIÁ CẠNH TRANH NHẤT THỊ TRƯỜNG"

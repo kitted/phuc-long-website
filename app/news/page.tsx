@@ -9,7 +9,6 @@ import NewsCategories from "../components/news/newsCategories";
 import NewsHighlight from "../components/news/newsHighlight";
 import NewsList from "../components/news/newsList";
 import Paginate from "../components/paginate";
-import { news } from "../data/news";
 import { slugify } from "@/app/lib/slugify";
 
 export default function NewsPage() {
@@ -19,12 +18,19 @@ export default function NewsPage() {
   // ====== STATE ======
   const [darkMode, setDarkMode] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [newsItems, setNewsItems] = useState<any[]>([]);
   const itemsPerPage = 6; // 👈 số bài mỗi trang (sau 5 bài highlight)
 
   const search = searchParams.get("search") || "";
 
   // ✅ Lọc bài viết theo type + search
-  const filteredNews = news
+  useEffect(() => {
+    fetch("/api/news")
+      .then((response) => response.json())
+      .then((result) => setNewsItems(result.data || []));
+  }, []);
+
+  const filteredNews = newsItems
     .filter((item) => {
       const matchType = type
         ? Array.isArray(item.type)
@@ -36,7 +42,9 @@ export default function NewsPage() {
         ? item.title.toLowerCase().includes(search.toLowerCase()) ||
           item.writer.toLowerCase().includes(search.toLowerCase()) ||
           item.banner.title.toLowerCase().includes(search.toLowerCase()) ||
-          item.tag.some((t) => t.toLowerCase().includes(search.toLowerCase()))
+          item.tag.some((t: string) =>
+            t.toLowerCase().includes(search.toLowerCase())
+          )
         : true;
 
       return matchType && matchSearch;

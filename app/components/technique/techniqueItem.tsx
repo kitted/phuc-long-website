@@ -8,9 +8,10 @@ type Props = {
   desc?: string;
   date: string;
   img: string;
+  slug?: string;
 };
 
-export default function TechniqueItem({ title, desc, date, img }: Props) {
+export default function TechniqueItem({ title, desc, date, img, slug }: Props) {
   const [darkMode, setDarkMode] = React.useState(false);
 
   React.useEffect(() => {
@@ -32,7 +33,7 @@ export default function TechniqueItem({ title, desc, date, img }: Props) {
 
   return (
     <Link
-      href={`/technique/${slugify(title)}`}
+      href={`/technique/${slug || slugify(title)}`}
       className={`flex gap-4 pb-4 group border-b transition-colors duration-200 ${bdColor} ${bgColor}`}
       style={{ color: textColor }}
     >

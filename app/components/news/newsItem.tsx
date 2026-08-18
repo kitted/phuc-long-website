@@ -11,9 +11,10 @@ type Props = {
   desc: string;
   date: string;
   img: string;
+  slug?: string;
 };
 
-export default function NewsItem({ title, desc, date, img }: Props) {
+export default function NewsItem({ title, desc, date, img, slug }: Props) {
   const pathname = usePathname();
   const currentSlug = pathname.split("/")[2] || "";
 
@@ -36,7 +37,7 @@ export default function NewsItem({ title, desc, date, img }: Props) {
 
   return (
     <Link
-      href={`/news/${slugify(title)}`}
+      href={`/news/${slug || slugify(title)}`}
       className="flex gap-4 border-b border-white/10 pb-4"
     >
       {/* Thumbnail */}

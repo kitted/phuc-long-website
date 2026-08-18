@@ -6,26 +6,37 @@ import SubLayout from "../subLayout";
 import Footer from "../components/footer";
 import TechniqueList from "../components/technique/techniqueList";
 import Paginate from "../components/paginate";
-import { technique } from "../data/technique";
-import { techniqueV2 } from "../data/techniqueV2";
 import { slugify } from "@/app/lib/slugify";
 import TechniqueSearch from "../components/technique/techniqueSearch";
 import TechniqueHighlight from "../components/technique/techniqueHighlight";
+import CustomerAccessGate from "../components/customerAccessGate";
+import { useCustomerSession } from "../context/customerSessionContext";
 
 export default function TechniquePage() {
   const searchParams = useSearchParams();
+  const { session } = useCustomerSession();
   const type = searchParams.get("type") || "";
 
   // ====== STATE ======
   const [darkMode, setDarkMode] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
+  const [techniqueItems, setTechniqueItems] = useState<any[]>([]);
   const itemsPerPage = 6; // 👈 số bài mỗi trang (sau 5 bài highlight)
 
   const search = searchParams.get("search") || "";
 
   // ✅ Lọc bài viết theo type + search
-  const tes = [...techniqueV2, ...technique];
-  const filteredTechnique = tes
+  useEffect(() => {
+    if (!session) {
+      setTechniqueItems([]);
+      return;
+    }
+    fetch("/api/techniques")
+      .then((response) => response.json())
+      .then((result) => setTechniqueItems(result.data || []));
+  }, [session?.verifiedAt]);
+
+  const filteredTechnique = techniqueItems
     .filter((item) => {
       const matchType = type
         ? Array.isArray(item.type)
@@ -37,7 +48,7 @@ export default function TechniquePage() {
         ? item.title.toLowerCase().includes(search.toLowerCase()) ||
           item.writer.toLowerCase().includes(search.toLowerCase()) ||
           item.banner.title.toLowerCase().includes(search.toLowerCase()) ||
-          item.tag.some((t) => t.toLowerCase().includes(search.toLowerCase()))
+          item.tag.some((t: string) => t.toLowerCase().includes(search.toLowerCase()))
         : true;
 
       return matchType && matchSearch;
@@ -69,7 +80,7 @@ export default function TechniquePage() {
   }, []);
 
   return (
-    <>
+    <CustomerAccessGate><>
       <SubLayout>
         <div
           className={`pt-[165px] px-4 md:px-8 max-w-7xl mx-auto transition-colors duration-300 ${
@@ -113,6 +124,6 @@ export default function TechniquePage() {
       </SubLayout>
 
       <Footer />
-    </>
+    </></CustomerAccessGate>
   );
 }

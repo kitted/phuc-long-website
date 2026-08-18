@@ -23,6 +23,7 @@ export default function NewsList({ data }: Props) {
           desc={item.banner?.description?.[0]}
           date={item.time}
           img={item.banner?.image}
+          slug={item.slug}
         />
       ))}
     </div>

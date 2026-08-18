@@ -25,7 +25,7 @@ export default function TechniqueHighlight({ data, darkMode }: Props) {
     <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-8">
       {/* 🔹 Bài nổi bật đầu tiên */}
       <Link
-        href={`/technique/${slugify(first.title)}`}
+        href={`/technique/${first.slug || slugify(first.title)}`}
         className="col-span-2 relative rounded-lg overflow-hidden group"
       >
         <div className="relative w-full min-h-[500px]">
@@ -51,7 +51,7 @@ export default function TechniqueHighlight({ data, darkMode }: Props) {
       <div className="flex flex-col gap-4">
         {rest?.slice(0, 6)?.map((item: any) => (
           <Link
-            href={`/technique/${slugify(item.title)}`}
+            href={`/technique/${item.slug || slugify(item.title)}`}
             key={item.id}
             className={`flex gap-3 items-start border-b ${bdColor} pb-3`}
           >

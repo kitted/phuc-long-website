@@ -1,7 +1,7 @@
 "use client";
 
 import SubLayout from "../subLayout";
-import React, { useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Footer from "../components/footer";
 import Banner from "../components/banner";
 import Marquee from "../components/marquee";
@@ -9,14 +9,20 @@ import ProductCardGrid from "../components/productCard";
 import ContentText from "../components/contentText";
 import Paginate from "../components/paginate";
 import Breadcrumbs from "../components/breadcrumbs";
-import { productsList } from "../data/listProducts";
 import { usePagination } from "../hook/usePagination";
 
 export default function Example() {
   const gridRef = useRef<HTMLDivElement>(null);
+  const [categories, setCategories] = useState<any[]>([]);
+
+  useEffect(() => {
+    fetch("/api/categories")
+      .then((response) => response.json())
+      .then((result) => setCategories(result.data || []));
+  }, []);
 
   const { currentPage, setCurrentPage, totalPages, currentData } =
-    usePagination(productsList, 9999, gridRef);
+    usePagination(categories, 9999, gridRef);
 
   return (
     <>

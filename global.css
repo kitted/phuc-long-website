@@ -2,6 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+:root {
+  --font-inter: Inter, ui-sans-serif, system-ui, -apple-system,
+    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color-scheme: light;
+}
+
+html,
+body {
+  min-height: 100%;
+  background: #fff;
+}
+
 @layer base {
   .text-edge-outline {
     -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
@@ -161,6 +173,28 @@
   max-width: 100% !important;
   height: auto !important;
   display: block;
+}
+
+.cms-content {
+  overflow-wrap: anywhere;
+}
+
+.cms-content img,
+.cms-content video,
+.cms-content iframe,
+.cms-content table {
+  max-width: 100%;
+}
+
+.cms-content img {
+  height: auto;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.cms-content table {
+  display: block;
+  overflow-x: auto;
 }
 
 /* Mobile */

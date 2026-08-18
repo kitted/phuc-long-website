@@ -11,7 +11,6 @@ import SidebarFilter from "@/app/components/sidebarFilter";
 import SubLayout from "@/app/subLayout";
 import React, { useEffect, useMemo, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
-import { productsList } from "../../data/listProducts";
 import { sidebarCategoriesV2 } from "@/app/data/menu";
 import MenuProduction from "@/app/components/menuProductions";
 
@@ -25,7 +24,17 @@ export default function Category() {
   const [filteredProducts, setFilteredProducts] = useState<any[]>([]);
   const [currentPage, setCurrentPage] = useState(1);
   const [darkMode, setDarkMode] = useState(false);
-  const [categories, setCategories] = useState<any[]>(productsList);
+  const [categories, setCategories] = useState<any[]>([]);
+
+  useEffect(() => {
+    Promise.all([
+      fetch("/api/categories").then((response) => response.json()),
+      fetch(`/api/products?category=${encodeURIComponent(currentSlug || "")}`).then((response) => response.json()),
+    ]).then(([categoryResult, productResult]) => {
+      setCategories(categoryResult.data || []);
+      setFilteredProducts(productResult.data || []);
+    });
+  }, [currentSlug]);
 
   /* ===================== THEME ===================== */
   useEffect(() => {
@@ -45,75 +54,36 @@ export default function Category() {
     const categorySlug = pathParts[1];
     const subSlug = searchParams.get("sub") || "";
 
-    const category = productsList.find((c) => c.url === categorySlug);
-
-    const filterByWords = (products: any[], sub: string) => {
-      const words = sub
-        .toLowerCase()
-        .split(/[-\s]+/)
-        .filter(Boolean);
-
-      if (words.length === 0) return products;
-
-      return products.filter((p) => {
-        const name = p.name.toLowerCase();
-        const title = p.title.toLowerCase();
-        const tags = (p.tags || []).map((t: string) => t.toLowerCase());
-
-        // match theo từ
-        return words.some(
-          (w) =>
-            name.includes(w) ||
-            title.includes(w) ||
-            tags.some((t: any) => t.includes(w))
-        );
-      });
-    };
+    const category = categories.find((c) => c.slug === categorySlug);
 
     if (category) {
-      if (subSlug) {
-        setFilteredProducts(filterByWords(category.products, subSlug));
-      } else {
-        setFilteredProducts(category.products);
-      }
+      fetch(`/api/products?category=${encodeURIComponent(categorySlug)}${subSlug ? `&q=${encodeURIComponent(subSlug)}` : ""}`)
+        .then((response) => response.json())
+        .then((result) => setFilteredProducts(result.data || []));
     } else {
-      const all = productsList.flatMap((c: any) => c.products);
-      setFilteredProducts(subSlug ? filterByWords(all, subSlug) : all);
+      fetch(`/api/products${subSlug ? `?q=${encodeURIComponent(subSlug)}` : ""}`)
+        .then((response) => response.json())
+        .then((result) => setFilteredProducts(result.data || []));
     }
 
     setCurrentPage(1);
-  }, [pathname, searchParams]);
+  }, [pathname, searchParams, categories]);
 
   /* ===================== SEARCH ===================== */
   const handleSearch = (keyword: string) => {
     const lowerKeyword = keyword.toLowerCase();
-    const allProducts = productsList.flatMap((c: any) => c.products);
-
-    const filtered = allProducts.filter((p) => {
-      const name = p.name.toLowerCase();
-      const title = p.title.toLowerCase();
-      const url = p.url.toLowerCase(); // thêm dòng này
-      const tags = (p.tags || []).map((t: string) => t.toLowerCase()); // SỬA p.tag → p.tags
-
-      return (
-        name.includes(lowerKeyword) ||
-        title.includes(lowerKeyword) ||
-        url.includes(lowerKeyword) ||
-        tags.some((t: any) => t.includes(lowerKeyword))
-      );
-    });
-
-    setFilteredProducts(filtered);
-    setCurrentPage(1);
+    fetch(`/api/products?q=${encodeURIComponent(lowerKeyword)}`)
+      .then((response) => response.json())
+      .then((result) => { setFilteredProducts(result.data || []); setCurrentPage(1); });
   };
 
   /* ===================== SIDEBAR FILTER ===================== */
   const handleFilter = (category: string, sub: string) => {
-    const cat = productsList.find((c) => c.title === category);
+    const cat = categories.find((c) => c.name === category);
 
     // Nếu chỉ có category
     if (cat && !sub) {
-      setFilteredProducts(cat.products);
+      fetch(`/api/products?category=${encodeURIComponent(cat.slug)}`).then(r=>r.json()).then(result=>setFilteredProducts(result.data || []));
       setCurrentPage(1);
       return;
     }
@@ -125,36 +95,13 @@ export default function Category() {
         .split(/[-\s]+/)
         .filter(Boolean);
 
-      const filtered = cat.products.filter((p) => {
-        const name = p.name.toLowerCase();
-        const title = p.title.toLowerCase();
-        const tags = (p.tags || []).map((t: string) => t.toLowerCase());
-
-        // match nếu bất kỳ từ nào xuất hiện trong name, title hoặc tags
-        return words.some(
-          (w) =>
-            name.includes(w) ||
-            title.includes(w) ||
-            tags.some((t) => t.includes(w))
-        );
-      });
-
-      setFilteredProducts(filtered);
+      fetch(`/api/products?category=${encodeURIComponent(cat.slug)}&q=${encodeURIComponent(words.join(" "))}`).then(r=>r.json()).then(result=>setFilteredProducts(result.data || []));
       setCurrentPage(1);
       return;
     }
   };
 
   /* ===================== SIDEBAR DATA ===================== */
-  const sidebarCategories = productsList.map((category) => ({
-    name: category.title,
-    url: category.url,
-    subcategories: category.products.map((p) => ({
-      name: p.name,
-      url: p.url.split("/").pop(),
-    })),
-  }));
-
   /* ===================== PAGINATION ===================== */
   const totalPages = Math.ceil(filteredProducts.length / ITEMS_PER_PAGE);
 
@@ -168,12 +115,12 @@ export default function Category() {
 
   /* ===================== TITLE ===================== */
   const currentCategory = useMemo(() => {
-    return categories.find((c) => c.url === currentSlug);
+    return categories.find((c) => c.slug === currentSlug);
   }, [categories, currentSlug]);
 
   const [pageTitle, setPageTitle] = useState("Sản phẩm Lubrex");
   useEffect(() => {
-    setPageTitle(currentCategory ? currentCategory.title : "Sản phẩm Lubrex");
+    setPageTitle(currentCategory ? currentCategory.name : "Sản phẩm Lubrex");
   }, [currentCategory]);
 
   /* ===================== RENDER ===================== */

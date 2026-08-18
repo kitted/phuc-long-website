@@ -1,20 +1,25 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { Facebook, Instagram, Youtube } from "lucide-react";
+import { useWebsiteConfig } from "@/app/hook/useWebsiteConfig";
 
 export default function Footer() {
   const pathname = usePathname();
-  const [visible, setVisible] = useState(false);
+  const contact = useWebsiteConfig("CONTACT");
+  const footer = useWebsiteConfig("FOOTER");
+  const value = (source: Record<string, any>, keys: string[], fallback: string) =>
+    keys.map((key) => source[key]).find(Boolean) || fallback;
+  const facebookUrl = value(contact, ["FACEBOOK_URL", "FACEBOOK"], "https://www.facebook.com/daunhotphutungPHUCLONG");
+  const instagramUrl = value(contact, ["INSTAGRAM_URL", "INSTAGRAM"], "https://instagram.com");
+  const youtubeUrl = value(contact, ["YOUTUBE_URL", "YOUTUBE"], "https://youtube.com");
+  const address = value(contact, ["ADDRESS", "COMPANY_ADDRESS"], "B1/19 Lê Hồng Phong, Bình Thủy, TP.CT");
+  const hotline = value(contact, ["HOTLINE", "PHONE"], "0939 449 861 hoặc 0939 869 861");
+  const email = value(contact, ["EMAIL"], "phuclonglink@gmail.com");
+  const copyright = value(footer, ["COPYRIGHT"], `© ${new Date().getFullYear()} PhucLong All rights reserved`);
 
-  useEffect(() => {
-    const timer = setTimeout(() => setVisible(true), 500);
-    return () => clearTimeout(timer);
-  }, []);
-
-  if (pathname === "/" || !visible) return null;
+  if (pathname === "/") return null;
 
   return (
     <footer className="bg-white border-t border-gray-200 text-gray-700 text-sm">
@@ -88,19 +93,28 @@ export default function Footer() {
           {/* Social icons */}
           <div className="flex justify-center gap-3 mt-6 border-t border-gray-200 pt-5">
             <a
-              href="https://www.facebook.com/daunhotphutungPHUCLONG"
+              href={facebookUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Facebook Phúc Long"
               className="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white"
             >
               <Facebook className="w-4 h-4" />
             </a>
             <a
-              href="https://instagram.com"
+              href={instagramUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Instagram Phúc Long"
               className="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white"
             >
               <Instagram className="w-4 h-4" />
             </a>
             <a
-              href="https://youtube.com"
+              href={youtubeUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="YouTube Phúc Long"
               className="w-8 h-8 flex items-center justify-center rounded-full bg-black text-white"
             >
               <Youtube className="w-4 h-4" />
@@ -109,15 +123,15 @@ export default function Footer() {
 
           {/* Company info */}
           <div className="space-y-1 text-gray-600 text-sm mt-4">
-            <p>Địa chỉ: B1/19 Lê Hồng Phong, Bình Thủy, TP.CT</p>
-            <p>Hotline: 0939 449 861 hoặc 0939 869 861</p>
-            <p>Email: phuclonglink@gmail.com</p>
+            <p>Địa chỉ: {address}</p>
+            <p>Hotline: {hotline}</p>
+            <p>Email: {email}</p>
             <p>MST: *****</p>
           </div>
 
           {/* Copyright */}
           <div className="border-t border-gray-200 pt-4 text-gray-500 text-sm w-full text-center md:text-center mt-4">
-            © 2025 PhucLong All rights reserved
+            {copyright}
           </div>
         </div>
       </div>
