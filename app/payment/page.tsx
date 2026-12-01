@@ -1,74 +1,50 @@
-"use client";
-
-import SubLayout from "../subLayout";
-import React, { useEffect, useState } from "react";
-import Footer from "../components/footer";
-import GuideHeader from "../components/help/guideHeader";
-import ContactChannel from "../components/help/contactChannel";
-import Image from "next/image";
-
-export default function Example() {
-  const [darkMode, setDarkMode] = useState(false);
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    setDarkMode(storedTheme === "dark");
-
-    const handleThemeChange = () => {
-      const newTheme = localStorage.getItem("theme");
-      setDarkMode(newTheme === "dark");
-    };
-
-    window.addEventListener("themeChange", handleThemeChange);
-    return () => window.removeEventListener("themeChange", handleThemeChange);
-  }, []);
-  const containerBg = darkMode ? "bg-black" : "bg-white";
-  const layoutBg = darkMode ? "bg-white/10" : "bg-white";
-  const textColor = darkMode ? "text-white" : "text-black";
-  return (
-    <>
-      <SubLayout>
-        <div className="pt-[140px] px-4 md:px-8 max-w-3xl mx-auto">
-          <GuideHeader title="Hướng dẫn Thanh Toán Công Ty Phúc Long" />
-          <div
-            className={`w-full min-h-screen bg-black ${textColor} ${containerBg} flex flex-col items-center py-10 space-y-6`}
-          >
-            <div className="rounded-xl overflow-hidden shadow-md max-w-3xl mx-auto">
-              <Image
-                src="/contact/payment.png"
-                alt="QR Vietcombank"
-                width={800}
-                height={450}
-                className="w-full object-cover"
-              />
-            </div>
-
-            <div className="text-center space-y-2">
-              <h2 className="font-semibold text-lg">
-                Chuyển Khoản Thông Qua Ngân Hàng
-              </h2>
-              <ul className="font-light text-lg space-y-1">
-                <li>• Ngân Hàng: Vietcombank</li>
-                <li>• Tên Tài Khoản: Phuc Long</li>
-                <li>• Số Tài Khoản: 1233456789</li>
-              </ul>
-            </div>
-
-            <ContactChannel
-              title="Gọi Qua Số Điện Thoại"
-              image="/contact/phoneContact.png"
-              alt="Gọi điện minh họa"
-            />
-            <h2
-              className={`text-lg md:text-xl font-semibold ${textColor} text-center`}
-            >
-              Vui Lòng Chụp Lại Thông Tin Chuyển Khoản Và Gửi Lại Cho Chúng Tôi
-              Theo Phương Thức Liên Lạc Trước Đó Để Xác Nhận Đã Thanh Toán
-            </h2>
-          </div>
-        </div>
-      </SubLayout>
-      <Footer />
-    </>
-  );
+import Link from "next/link";
+import { Frame } from "../shop/Storefront";
+import { SectionIntro } from "../components/SectionIntro";
+export const metadata = {
+	title: "Hướng dẫn thanh toán đơn hàng",
+	description:
+		"Thông tin thanh toán khi nhận hàng và cách thử nghiệm VNPay trên website Phúc Long.",
+	alternates: { canonical: "/payment" },
+};
+export default function Page() {
+	return (
+		<Frame>
+			<SectionIntro
+				label="Hỗ trợ"
+				title="Hướng dẫn thanh toán"
+				description="Kiểm tra mã đơn, danh sách sản phẩm và tổng tiền trước khi xác nhận."
+			/>
+			<div className="shop-width shop-section shop-info-grid">
+				<section className="shop-info-panel">
+					<h2>Thanh toán khi nhận hàng</h2>
+					<p>
+						Chọn COD khi tạo đơn. Lưu mã đơn mà website trả về để đối chiếu với
+						Phúc Long.
+					</p>
+					<Link href="/cart" className="shop-text-link">
+						Xem giỏ hàng →
+					</Link>
+				</section>
+				<section className="shop-info-panel">
+					<h2>VNPay thử nghiệm</h2>
+					<p>
+						Đây là giao dịch mô phỏng, không trừ tiền và không yêu cầu thông tin
+						thẻ. Sau khi tạo đơn thử nghiệm, bạn có thể xác nhận trạng thái giả
+						lập trong giỏ hàng.
+					</p>
+				</section>
+				<section className="shop-info-panel">
+					<h2>Cần chuyển khoản?</h2>
+					<p>
+						Liên hệ trực tiếp Phúc Long để xác nhận số tiền và thông tin tài
+						khoản theo mã đơn trước khi chuyển.
+					</p>
+					<a href="tel:0939449861" className="shop-text-link">
+						Gọi 0939 449 861 →
+					</a>
+				</section>
+			</div>
+		</Frame>
+	);
 }

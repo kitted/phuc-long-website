@@ -21,4 +21,5 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+// Keep development chunks separate when building while the storefront is open.
+module.exports = phase => ({ ...nextConfig, distDir: phase === require("next/constants").PHASE_DEVELOPMENT_SERVER ? ".next-dev" : ".next" });

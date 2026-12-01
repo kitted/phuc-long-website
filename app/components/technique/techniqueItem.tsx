@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { slugify } from "@/app/lib/slugify";
 
@@ -11,32 +10,12 @@ type Props = {
 };
 
 export default function TechniqueItem({ title, desc, date, img }: Props) {
-  const [darkMode, setDarkMode] = React.useState(false);
-
-  React.useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    setDarkMode(storedTheme === "dark");
-
-    const handleThemeChange = () => {
-      const newTheme = localStorage.getItem("theme");
-      setDarkMode(newTheme === "dark");
-    };
-
-    window.addEventListener("themeChange", handleThemeChange);
-    return () => window.removeEventListener("themeChange", handleThemeChange);
-  }, []);
-
-  const textColor = darkMode ? "text-white" : "text-black";
-  const bgColor = darkMode ? "bg-black" : "bg-white";
-  const bdColor = darkMode ? "border-white/10" : "border-gray-200";
-
   return (
     <Link
       href={`/technique/${slugify(title)}`}
-      className={`flex gap-4 pb-4 group border-b transition-colors duration-200 ${bdColor} ${bgColor}`}
-      style={{ color: textColor }}
+      className="site-article-card group"
     >
-      <div className="relative w-24 h-24 flex-shrink-0 rounded-lg overflow-hidden">
+      <div className="site-article-thumb">
         <img
           src={img}
           alt={title}

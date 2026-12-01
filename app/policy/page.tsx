@@ -1,4 +1,5 @@
 "use client";
+import { SectionIntro } from "../components/SectionIntro";
 
 import React, { useState, useEffect, useRef } from "react";
 import SubLayout from "../subLayout";
@@ -95,18 +96,14 @@ function Policy() {
       </Head> */}
 
       <SubLayout>
+        <SectionIntro label="Chính sách" title="Thông tin và chính sách công ty" description="Tìm hiểu về đối tác phân phối và liên hệ Phúc Long để được giải đáp chính sách bán hàng."/>
         <div className={`${containerBg} px-6 pt-10 mx-auto space-y-8 py-10`}>
           <div
-            className="w-full mx-auto lg:mx-0 flex flex-col items-center pt-[8vh] md:pt-[10vh] -mt-4"
+            className="w-full mx-auto lg:mx-0 flex flex-col items-center pt-10 md:pt-14"
             ref={contentRef}
           >
-            <h1
-              className={`${containerBg} text-2xl md:text-3xl font-extrabold italic ${textColor} text-center mb-6`}
-            >
-              Chính Sách Công Ty
-            </h1>
             {/* Logo */}
-            <div className="relative w-[600px] md:w-[800px] h-auto aspect-[3/1] z-10">
+            <div className="relative w-full max-w-xs h-auto aspect-[3/1] mb-6">
               <Image
                 src="/logo.png"
                 alt="Phúc Long"

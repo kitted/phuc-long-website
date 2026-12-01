@@ -97,12 +97,14 @@ const HorizontalSlider = () => {
       {itemsSlide?.map((item, idx) => (
         <div
           key={idx}
-          className={`${containerBg1} shadow-lg min-w-[200px] max-w-[220px] flex-shrink-0 bg-neutral-900 rounded-2xl p-4 flex flex-col items-center justify-center`}
+          className={`home-partner-card ${containerBg1} shadow-lg min-w-[200px] max-w-[220px] flex-shrink-0 bg-neutral-900 rounded-2xl p-4 flex flex-col items-center justify-center`}
         >
           <p className={`mt-3 ${textColor} text-center`}>{item.title}</p>
           <img
             src={item.image}
             alt={item.title}
+            loading="lazy"
+            decoding="async"
             className="w-[120px] h-[120px] object-contain"
           />
         </div>

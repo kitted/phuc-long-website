@@ -47,7 +47,7 @@ export default function ActivitiesSection() {
           {images.map((src, index) => (
             <div
               key={index}
-              className="aspect-square overflow-hidden rounded-xl group"
+              className="home-activity-tile aspect-square overflow-hidden rounded-xl group"
             >
               <Image
                 src={src}

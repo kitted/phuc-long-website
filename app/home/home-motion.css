@@ -1,0 +1,138 @@
+.site-home {
+  --home-ease: cubic-bezier(.2, .7, .25, 1);
+  --home-halo: #286bd754;
+}
+
+.site-home .site-home-hero {
+  background: radial-gradient(ellipse at 78% 55%, var(--home-halo), transparent 64%);
+}
+
+.site-home .site-light-trails span {
+  animation: home-sweep 2.5s var(--home-ease) both;
+}
+.site-home .site-light-trails span:nth-child(2) { animation-delay: .14s; }
+.site-home .site-light-trails span:nth-child(3) { animation-delay: .28s; }
+
+.home-hero-intro > *,
+.site-home .site-hero-display {
+  animation: home-enter .85s var(--home-ease) both;
+}
+.home-hero-intro > :nth-child(2) { animation-delay: .08s; }
+.home-hero-intro > :nth-child(3) { animation-delay: .16s; }
+.home-hero-intro > :nth-child(4) { animation-delay: .24s; }
+.site-home .site-hero-display {
+  animation-delay: .14s;
+  box-shadow: 0 24px 70px #020b1b75, 0 0 48px #2468d42b;
+}
+
+.home-banner-stage {
+  position: relative;
+  isolation: isolate;
+  aspect-ratio: 16 / 8.3;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 55% 40%, #1d4d82, #091b33 75%);
+  touch-action: pan-y;
+  cursor: grab;
+}
+.home-banner-stage:active { cursor: grabbing; }
+.home-banner-slide {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: clamp(.45rem, 2vw, 1.25rem);
+  opacity: 0;
+  transform: scale(1.035);
+  transition: opacity .65s ease, transform .95s var(--home-ease);
+  pointer-events: none;
+}
+.home-banner-slide[data-active="true"] { opacity: 1; transform: scale(1); z-index: 1; }
+.home-banner-slide img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  display: block;
+  object-fit: contain;
+  filter: drop-shadow(0 10px 20px #030c1a80);
+  user-select: none;
+}
+.home-banner-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: .5rem;
+  padding: .35rem .65rem;
+  border-top: 1px solid var(--site-border);
+}
+.home-banner-dots, .home-banner-buttons { display: flex; align-items: center; gap: .25rem; }
+.home-banner-dot { display: grid; place-items: center; width: 24px; height: 44px; }
+.home-banner-dot::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--site-muted);
+  transition: width .25s var(--home-ease), background-color .25s;
+}
+.home-banner-dot[aria-pressed="true"]::before { width: 17px; background: #569fff; }
+.home-banner-buttons .site-icon-button { width: 44px; min-height: 44px; background: var(--site-bg); }
+.home-banner-buttons .site-icon-button:hover { border-color: #569fff; }
+
+.home-brand-strip { padding-block: .6rem; border-bottom: 1px solid var(--site-border); }
+.site-home [data-entered] { animation: home-enter .7s var(--home-ease) both; }
+.site-home :is(.site-product-card, .home-activity-tile)[data-entered]:nth-child(3n + 2) { animation-delay: .065s; }
+.site-home :is(.site-product-card, .home-activity-tile)[data-entered]:nth-child(3n) { animation-delay: .13s; }
+
+.site-home .site-product-link > div:first-child {
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, #fff, #cfe0f6);
+}
+.site-home .site-product-link img { width: 94%; height: 94%; max-height: 100%; }
+.home-about img, .home-activity-tile img, .home-partner-card img,
+.home-stores img, .site-home .site-product-link img {
+  transition: transform .6s var(--home-ease);
+}
+
+.home-activity-tile, .home-about img, .home-partner-card {
+  border: 1px solid var(--site-border);
+  box-shadow: 0 12px 28px #020b1b38;
+}
+.home-about img { border-radius: 1rem; }
+.home-about img[alt="Phuc Long Logo"], .home-partners img { padding: .75rem; background: #eaf2ff; border-radius: 1rem; }
+.home-partner-slider .home-partner-card { background: var(--site-panel); }
+.home-partner-card img { padding: .6rem; border-radius: .75rem; background: #eaf2ff; }
+.home-stores .home-store-card { border: 1px solid var(--site-border); box-shadow: 0 14px 36px #020b1b80; transition: transform .48s var(--home-ease); }
+.home-stores .home-store-card[data-dragging="true"] { transition: none; }
+.home-stores button { z-index: 12; min-width: 44px; min-height: 44px; background: var(--site-panel); border: 1px solid var(--site-border); }
+.home-contact { border-block: 1px solid var(--site-border); background: radial-gradient(ellipse at 50% 100%, var(--home-halo), transparent 70%); }
+.home-contact > div.bg-black, .home-contact > div.bg-white { background-color: transparent; }
+.home-contact h1 { color: var(--site-text); }
+
+@media (hover: hover) and (pointer: fine) {
+  .site-home .site-product-link:hover img, .site-home .site-product-link:focus-visible img,
+  .home-activity-tile:hover img, .home-partner-card:hover img, .home-stores .home-store-card:hover img {
+    transform: scale(1.045);
+  }
+}
+
+@keyframes home-enter {
+  from { opacity: .55; translate: 0 14px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes home-sweep {
+  from { transform: rotate(-13deg) translateX(12%); }
+  to { transform: rotate(-24deg) translateX(0); }
+}
+
+@media (max-width: 420px) {
+  .home-banner-controls { padding-inline: .4rem; }
+  .home-banner-dot { width: 21px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-home *, .site-home *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}

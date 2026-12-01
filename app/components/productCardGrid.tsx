@@ -1,39 +1,22 @@
 "use client";
 
 import Link from "next/link";
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 export default function ProductCardGrid({ products }: any) {
-  const [darkMode, setDarkMode] = useState(false);
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    setDarkMode(storedTheme === "dark");
-
-    const handleThemeChange = () => {
-      const newTheme = localStorage.getItem("theme");
-      setDarkMode(newTheme === "dark");
-    };
-
-    window.addEventListener("themeChange", handleThemeChange);
-    return () => window.removeEventListener("themeChange", handleThemeChange);
-  }, []);
-
-  const containerBg = darkMode ? "bg-black" : "bg-white";
-  const cardBg = darkMode ? "bg-white/10" : "bg-white/20";
-  const textColor = darkMode ? "text-white" : "text-black";
 
   return (
     <div
-      className={`${containerBg} grid [grid-template-columns:repeat(auto-fill,minmax(250px,1fr))] gap-5 px-4 sm:px-[2%]`}
+      className="site-product-grid site-product-grid-compact"
     >
       {products?.map((product: any, idx: number) => (
         <div
           key={idx}
-          className={`${cardBg} ${textColor} rounded-2xl overflow-hidden shadow-lg flex flex-col w-full`}
+          className="site-product-card"
         >
           <Link
-            href={`/product/${product.url}` || product.url || "/product/abc"}
+            href={`/product/${product.url}`}
+            className="site-product-link"
           >
             {/* Image giữ tỉ lệ */}
             <div className="relative w-full aspect-[3.8/3] overflow-hidden rounded-t-2xl group">
@@ -46,21 +29,16 @@ export default function ProductCardGrid({ products }: any) {
             </div>
 
             {/* Content */}
-            <div className={`p-4 flex flex-col flex-1 ${cardBg}`}>
+            <div className="site-product-copy">
               <h3 className="font-semibold text-lg line-clamp-3 min-h-[3.5rem]">
                 {product.title}
               </h3>
-              <p className={`text-sm ${textColor} mt-2 flex-1 line-clamp-3`}>
+              <p className="text-sm mt-2 flex-1 line-clamp-3">
                 {product.shortDescription}
               </p>
-              <Link
-                href={
-                  `/product/${product.url}` || product.url || "/product/abc"
-                }
-                className={`mt-3 inline-block text-sm font-medium ${textColor} hover:underline`}
-              >
+              <span className="site-product-cta">
                 Xem chi tiết sản phẩm &gt;
-              </Link>
+              </span>
             </div>
           </Link>
         </div>

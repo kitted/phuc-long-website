@@ -1,50 +1,21 @@
-"use client";
-
-import SubLayout from "../subLayout";
-import React, { useRef } from "react";
-import Footer from "../components/footer";
-import Banner from "../components/banner";
-import Marquee from "../components/marquee";
-import ProductCardGrid from "../components/productCard";
-import ContentText from "../components/contentText";
-import Paginate from "../components/paginate";
-import Breadcrumbs from "../components/breadcrumbs";
-import { productsList } from "../data/listProducts";
-import { usePagination } from "../hook/usePagination";
-
-export default function Example() {
-  const gridRef = useRef<HTMLDivElement>(null);
-
-  const { currentPage, setCurrentPage, totalPages, currentData } =
-    usePagination(productsList, 9999, gridRef);
-
-  return (
-    <>
-      <SubLayout>
-        <div className="pt-[65px] md:pt-[1px]">
-          <Banner
-            imageUrls={[
-              "https://res.cloudinary.com/drqacgi7a/image/upload/v1763112438/banner2_enryjr.png",
-              "/banner/banner1.png",
-              "/banner/banner2.png",
-            ]}
-          />
-          <Marquee />
-          <Breadcrumbs />
-          <ContentText overlayText={"Danh Sách Sản Phẩm"} />
-
-          <div ref={gridRef}>
-            <ProductCardGrid products={currentData} />
-          </div>
-
-          <Paginate
-            currentPage={currentPage}
-            totalPages={totalPages}
-            onPageChange={setCurrentPage}
-          />
-        </div>
-      </SubLayout>
-      <Footer />
-    </>
-  );
+export const dynamic = "force-dynamic";
+import { CatalogPage, Query } from "../shop/CatalogPage";
+export function generateMetadata({ searchParams }: { searchParams: Query }) {
+	return {
+		title: "Cửa hàng phụ tùng và dầu nhớt",
+		description:
+			"Catalogue Phúc Long: tìm dầu nhớt, bố thắng, nhông xích, ắc quy và phụ tùng theo tên hoặc mã sản phẩm.",
+		alternates: {
+			canonical: searchParams.page
+				? "/product?page=" + encodeURIComponent(searchParams.page)
+				: "/product",
+		},
+		robots:
+			searchParams.q || searchParams.search
+				? { index: false, follow: true }
+				: undefined,
+	};
+}
+export default function Page({ searchParams }: { searchParams: Query }) {
+	return <CatalogPage query={searchParams} />;
 }

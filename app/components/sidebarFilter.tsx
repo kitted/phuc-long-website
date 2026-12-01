@@ -84,7 +84,7 @@ export default function SidebarFilter({
 
   return (
     <aside
-      className={`w-full ${textColor} p-4 space-y-4 ${containerBg} rounded-lg`}
+      className={`site-filter w-full ${textColor} p-4 space-y-4 ${containerBg} rounded-lg`}
     >
       {/* 🔍 Thanh search: luôn hiện trên mọi màn hình */}
       <div className="w-full mb-3">

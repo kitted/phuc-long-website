@@ -1,5 +1,6 @@
 import "../global.css";
-import { Inter } from "next/font/google";
+import "./site-theme.css";
+import "./shop/store.css";
 import localFont from "next/font/local";
 import type { Metadata } from "next";
 import { Providers } from "./provider";
@@ -65,11 +66,6 @@ export const metadata: Metadata = {
   },
 };
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-});
-
 const calSans = localFont({
   src: "../public/fonts/CalSans-SemiBold.ttf",
   variable: "--font-calsans",
@@ -81,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="vi" className={[inter.variable, calSans.variable].join(" ")}>
+    <html lang="vi" className={calSans.variable}>
       <head>
         {/* Facebook Pixel */}
         <Script

@@ -1,4 +1,5 @@
 "use client";
+import { SectionIntro } from "../components/SectionIntro";
 
 import React, { useEffect, useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -81,8 +82,9 @@ export default function NewsPage() {
   return (
     <>
       <SubLayout>
+        <SectionIntro label="Tin tức" title="Tạp chí Phúc Long" description="Tin ngành xe, hoạt động và câu chuyện từ thị trường phụ tùng."/>
         <div
-          className={`pt-[165px] px-4 md:px-8 max-w-7xl mx-auto transition-colors duration-300 ${
+          className={`pt-10 md:pt-14 px-4 md:px-8 max-w-7xl mx-auto transition-colors duration-300 ${
             darkMode ? "bg-black text-white" : "bg-white text-black"
           }`}
         >

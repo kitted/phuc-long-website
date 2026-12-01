@@ -1,4 +1,5 @@
 "use client";
+import { SectionIntro } from "../components/SectionIntro";
 
 import React, { useState, useEffect, useRef } from "react";
 import SubLayout from "../subLayout";
@@ -83,23 +84,19 @@ function About() {
       </Head>
 
       <SubLayout>
+        <SectionIntro label="Giới thiệu" title="Về nhà phân phối Phúc Long" description="Phụ tùng và dầu nhớt cho tiệm sửa xe, cửa hàng và đại lý tại miền Tây."/>
         <div className={`${containerBg} px-6 pt-10 mx-auto space-y-8 py-10`}>
           <div
-            className="w-full mx-auto lg:mx-0 flex flex-col items-center pt-[8vh] md:pt-[10vh] xl:pt-[10vh] lg:pt-[10vh] 2xl:pt-[10vh] md:mt-2 mt-1"
+            className="w-full mx-auto lg:mx-0 flex flex-col items-center pt-10 md:pt-14 md:mt-2 mt-1"
             ref={contentRef}
           >
-            <h1
-              className={`${containerBg} text-2xl md:text-3xl font-extrabold italic ${textColor} text-center mb-6`}
-            >
-              Về Chúng Tôi
-            </h1>
             {/* <h1
               className={`${containerBg} text-2xl md:text-3xl font-extrabold ${textColor} text-center mb-6`}
             >
               Về Chúng Tôi
             </h1> */}
             {/* Logo */}
-            <div className="relative w-[600px] md:w-[800px] h-auto aspect-[3/1] z-10">
+            <div className="relative w-full max-w-xs h-auto aspect-[3/1] mb-6">
               <Image
                 src="/logo.png"
                 alt="Phúc Long"

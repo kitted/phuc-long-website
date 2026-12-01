@@ -64,7 +64,7 @@ export default function NewsDetailPage() {
   return (
     <>
       <SubLayout>
-        <div className="pt-[165px] md:pt-[165px] px-4 md:px-8 max-w-7xl mx-auto">
+        <div className="pt-10 md:pt-14 px-4 md:px-8 max-w-7xl mx-auto">
           <div className="max-w-3xl mx-auto px-4">
             <NewsHeaderDetail
               title={currentNews.title}

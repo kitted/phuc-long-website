@@ -1,40 +1,23 @@
 "use client";
 
-import React, { useEffect, useState } from "react";
+import React from "react";
 
 interface Props {
   overlayText?: string;
+  as?: "h1" | "h2";
 }
 
-const ContentText: React.FC<Props> = ({ overlayText }) => {
-  const [darkMode, setDarkMode] = useState(false);
-
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    setDarkMode(storedTheme === "dark");
-
-    const handleThemeChange = () => {
-      const newTheme = localStorage.getItem("theme");
-      setDarkMode(newTheme === "dark");
-    };
-
-    window.addEventListener("themeChange", handleThemeChange);
-    return () => window.removeEventListener("themeChange", handleThemeChange);
-  }, []);
-
-  const containerBg = darkMode ? "bg-black" : "bg-white";
-  const textColor = darkMode ? "text-white" : "text-black";
+const ContentText: React.FC<Props> = ({ overlayText, as: Heading = "h1" }) => {
 
   return (
-    <div className={`${containerBg} w-full`}>
+    <div className="w-full">
       {overlayText && (
         <div className="bottom-0 w-full flex justify-center py-10 sm:py-1 md:py-10 lg:py-10">
-          <h1
-            className={`${textColor}   font-black text-[20px] lg:text-[50px] md:text-[20px] sm:text-[20px] text-center px-4`}
-            style={{ letterSpacing: "2%" }}
+          <Heading
+            className="site-section-title font-semibold text-center px-4"
           >
             {overlayText}
-          </h1>
+          </Heading>
         </div>
       )}
     </div>

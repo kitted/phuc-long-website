@@ -7,7 +7,7 @@ interface BannerProps {
   overlayText?: string;
   interval?: number;
 }
-const imageUrls = [
+export const bannerImages = [
   "https://res.cloudinary.com/dkxb7klnn/image/upload/v1764319674/WWW.PHUTUNGDAUNHOT.COM_8_rg0ifr.png",
   "https://res.cloudinary.com/dkxb7klnn/image/upload/v1764320763/WWW.PHUTUNGDAUNHOT.COM_10_prmugy.png",
   "https://res.cloudinary.com/drqacgi7a/image/upload/v1763112438/banner2_enryjr.png",
@@ -16,6 +16,7 @@ const imageUrls = [
 ];
 
 const Banner: React.FC<BannerProps> = ({ interval = 5000 }) => {
+  const imageUrls = bannerImages;
   const [darkMode, setDarkMode] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isDragging, setIsDragging] = useState(false);
@@ -101,7 +102,6 @@ const Banner: React.FC<BannerProps> = ({ interval = 5000 }) => {
   };
 
   const containerBg = darkMode ? "bg-black" : "bg-white";
-  const textColor = darkMode ? "bg-white" : "bg-black";
 
   return (
     <div
@@ -139,9 +139,10 @@ const Banner: React.FC<BannerProps> = ({ interval = 5000 }) => {
         {imageUrls?.map((_, idx) => (
           <button
             key={idx}
-            className={`w-3 h-3 rounded-full transition border ${
-              idx === currentIndex ? textColor : `${textColor}/10`
-            }`}
+            type="button"
+            className="site-slide-dot"
+            aria-label={`Xem banner ${idx + 1}`}
+            aria-pressed={idx === currentIndex}
             onClick={() => setCurrentIndex(idx)}
           />
         ))}

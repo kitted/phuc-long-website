@@ -26,9 +26,9 @@ export default function NewsHighlight({ data, darkMode }: Props) {
       {/* 🔹 Bài nổi bật đầu tiên */}
       <Link
         href={`/news/${slugify(first.title)}`}
-        className="col-span-2 relative rounded-lg overflow-hidden group"
+        className="md:col-span-2 relative rounded-lg overflow-hidden group"
       >
-        <div className="relative w-full min-h-[500px]">
+        <div className="relative w-full aspect-[4/3] md:aspect-auto md:h-full bg-slate-100">
           <img
             src={first.banner.image}
             alt={first.title}

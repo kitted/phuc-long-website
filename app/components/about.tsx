@@ -63,6 +63,8 @@ export default function AboutSection() {
             <img
               src="https://res.cloudinary.com/drqacgi7a/image/upload/v1763110888/cc9acba6-ce3b-4363-a90b-6a8de232336a.png"
               alt="Lubrex Factory"
+              loading="lazy"
+              decoding="async"
               width={600}
               height={400}
               className="rounded-2xl object-cover"
@@ -75,6 +77,8 @@ export default function AboutSection() {
           <img
             src="https://res.cloudinary.com/drqacgi7a/image/upload/v1762966604/z7212871114971_bf1c7a207a3115e04361cfdf643c4155_rmuep8.png"
             alt="Phuc Long Logo"
+            loading="lazy"
+            decoding="async"
             width={400}
             height={400}
             className="w-full max-w-[650px] object-contain"

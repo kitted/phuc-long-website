@@ -14,10 +14,16 @@ export default function Footer() {
     return () => clearTimeout(timer);
   }, []);
 
-  if (pathname === "/" || !visible) return null;
+  if (!pathname.startsWith("/landing/")) return <footer className="shop-footer"><div className="shop-width shop-footer-grid">
+    <div><strong>PlusEx Phúc Long</strong><p>Nhà phân phối phụ tùng và dầu nhớt.<br/>B1/19 Lê Hồng Phong, Bình Thủy, Cần Thơ.</p><a href="mailto:phuclonglink@gmail.com">phuclonglink@gmail.com</a></div>
+    <div><h2>Cửa hàng</h2><Link href="/product">Danh mục sản phẩm</Link><Link href="/cart">Giỏ hàng &amp; đơn hàng</Link><Link href="/help">Hướng dẫn mua hàng</Link><Link href="/payment">Hướng dẫn thanh toán</Link></div>
+    <div><h2>Phúc Long</h2><Link href="/about">Về công ty</Link><Link href="/technique">Tài liệu kỹ thuật</Link><Link href="/recruitment">Tuyển dụng</Link><Link href="/policy">Chính sách</Link></div>
+    <div><h2>Liên hệ tư vấn</h2><a href="tel:0939449861">0939 449 861</a><a href="https://zalo.me/0939449861">Nhắn Zalo</a><a href="https://www.facebook.com/daunhotphutungPHUCLONG">Facebook Phúc Long</a><Link href="/contact">Địa chỉ &amp; liên hệ</Link></div>
+  </div></footer>;
+  if (!visible) return null;
 
   return (
-    <footer className="bg-white border-t border-gray-200 text-gray-700 text-sm">
+    <footer className={`bg-white border-t border-gray-200 text-gray-700 text-sm ${pathname.startsWith("/landing/") ? "" : "main-site-footer"}`}>
       <div className="max-w-7xl mx-auto px-6 py-10 grid grid-cols-1 md:grid-cols-2 gap-8">
         {/* Cột trái: Logo */}
         <div className="flex justify-center md:justify-start">

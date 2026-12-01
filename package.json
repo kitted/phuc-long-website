@@ -6,6 +6,8 @@
     "dev": "next dev -p 4000",
     "build": "next build",
     "start": "next start -p 4000",
+    "seed:website": "node scripts/import-static-website.cjs",
+    "test:website-seed": "node --test scripts/website-seed/seed.test.cjs",
     "fmt": "pnpm rome check . --apply-unsafe && pnpm rome format . --write"
   },
   "dependencies": {
@@ -43,6 +45,7 @@
     "typescript": "^5.2.2"
   },
   "devDependencies": {
+    "parse5": "^6.0.0",
     "@opentelemetry/api": "1.6.0",
     "@tailwindcss/line-clamp": "^0.4.4",
     "@tailwindcss/typography": "^0.5.10",

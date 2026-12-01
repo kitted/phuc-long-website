@@ -7,13 +7,15 @@ import {
   type MouseEvent as ReactMouseEvent,
 } from "react";
 import { useRouter } from "next/navigation";
-import ProductImages from "./productImages";
+import { AddButton } from "../shop/cart";
+import { Item, money, photo } from "../shop/model";
 
 type ProductDetailProps = {
   product: Record<string, any>;
+  item: Item;
 };
 
-export default function ProductDetail({ product }: ProductDetailProps) {
+export default function ProductDetail({ product, item }: ProductDetailProps) {
   const router = useRouter();
   const [mainImage, setMainImage] = useState(product.image || "");
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -105,7 +107,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
   const textColor = darkMode ? "text-white" : "text-black";
   const containerBg2 = darkMode ? "bg-white" : "bg-black";
   const textColor2 = darkMode ? "text-black" : "text-white";
-  const textColor3 = darkMode ? "text-yellow-300" : "text-blue-800";
+  const textColor3 = darkMode ? "text-blue-200" : "text-blue-900";
   const textColor4 = darkMode ? "text-white" : "text-black";
 
   const zoomBackgroundPosition = `${zoomPos.x * 100}% ${zoomPos.y * 100}%`;
@@ -119,14 +121,14 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             <div className="w-full rounded-lg overflow-visible p-4 flex-1">
               {/* MAIN IMAGE + ZOOM */}
               <div
-                className="relative w-full h-[300px] sm:h-[450px] md:h-[500px] lg:h-[500px] flex items-center justify-center rounded-lg cursor-zoom-in lg:cursor-crosshair"
+                className="shop-detail-image relative w-full h-[300px] sm:h-[450px] md:h-[500px] lg:h-[500px] flex items-center justify-center rounded-lg cursor-zoom-in lg:cursor-crosshair"
                 onClick={() => setIsZoomOpen(true)} // 👉 mở popup zoom toàn màn hình
                 onMouseMove={handleMouseMoveOnImage}
                 onMouseEnter={handleMouseEnter}
                 onMouseLeave={handleMouseLeave}
               >
                 <img
-                  src={mainImage}
+                  src={photo(mainImage, 900)}
                   alt={product.title || "Product image"}
                   className="max-h-full max-w-full object-contain"
                 />
@@ -213,27 +215,8 @@ export default function ProductDetail({ product }: ProductDetailProps) {
         )}
 
         {/* RIGHT: thông tin chi tiết */}
-        <div className="flex flex-col justify-between h-full space-y-6 px-4">
-          {/* Title */}
-          {product.title && (
-            <h1 className="relative inline-block text-3xl font-extrabold uppercase tracking-[0.05em]">
-              {/* Lớp viền đen phía dưới */}
-              <span
-                className="
-                absolute inset-0 
-                text-black 
-                translate-x-[1px] translate-y-[1px]
-                select-none pointer-events-none
-              "
-                aria-hidden="true"
-              >
-                {product.title}
-              </span>
-
-              {/* Lớp chữ vàng phía trên */}
-              <span className="relative text-yellow-400">{product.title}</span>
-            </h1>
-          )}
+        <div className="flex flex-col space-y-5 px-4">
+          <div><span className="shop-kicker">{item.code || "PHÚC LONG / THÔNG TIN SẢN PHẨM"}</span><h1 className="shop-detail-title">{item.name}</h1></div>
 
           {product.shortDescription && (
             <p className="text-base italic opacity-80">
@@ -241,23 +224,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             </p>
           )}
 
-          {/* Giá */}
-          <div className="flex items-center gap-4">
-            {product.discountPrice ? (
-              <>
-                <span className="text-2xl font-bold text-red-500">
-                  {product.discountPrice.toLocaleString("vi-VN")}₫
-                </span>
-                <span className="text-lg line-through opacity-70">
-                  {product.price.toLocaleString("vi-VN")}₫
-                </span>
-              </>
-            ) : (
-              <span className="text-2xl font-bold">
-                {product.price.toLocaleString("vi-VN")}₫
-              </span>
-            )}
-          </div>
+          <div className="shop-buybox"><strong>{item.price !== null ? money(item.price) : "Liên hệ báo giá"}</strong><p>{item.price !== null ? "Chọn số lượng và phương thức thanh toán trong giỏ hàng." : "Thêm sản phẩm vào giỏ để gửi danh sách cần tư vấn cho Phúc Long."}</p><AddButton item={item}/></div>
 
           {/* Số lượng tồn */}
           {product.stock && (
@@ -308,7 +275,7 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             onClick={() => setIsContactOpen(true)}
             className={`hover:bg-blue-800 ${textColor2} ${containerBg2} font-extrabold text-lg px-8 py-4 rounded-lg shadow-lg transition w-full`}
           >
-            Liên hệ đặt hàng ngay
+            Tư vấn qua điện thoại hoặc Zalo
           </button>
         </div>
       </div>
@@ -374,8 +341,8 @@ export default function ProductDetail({ product }: ProductDetailProps) {
             </button>
             <img
               src={mainImage}
-              alt="Zoomed product"
-              className="w-full h-full object-contain rounded-lg"
+              alt={product.title}
+              className="max-w-full max-h-[90vh] object-contain rounded-lg"
             />
           </div>
         </div>
@@ -400,10 +367,8 @@ export default function ProductDetail({ product }: ProductDetailProps) {
 
             <div className="space-y-3 mt-2">
               {/* Gọi điện thoại */}
-              <a href="tel:0939449861" className="block">
-                <button className="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-lg">
-                  📞 Gọi: 0939 449 861
-                </button>
+              <a href="tel:0939449861" className="shop-primary w-full">
+                  Gọi: 0939 449 861
               </a>
 
               {/* Zalo OA – anh đổi đúng link OA của mình vào đây */}
@@ -411,11 +376,9 @@ export default function ProductDetail({ product }: ProductDetailProps) {
                 href="https://zalo.me/0939449861" // 👉 thay bằng link Zalo OA chính thức
                 target="_blank"
                 rel="noopener noreferrer"
-                className="block"
+                className="shop-primary w-full"
               >
-                <button className="w-full bg-sky-600 hover:bg-sky-700 text-white font-semibold py-3 rounded-lg">
-                  💬 Nhắn Zalo OA Phúc Long
-                </button>
+                  Nhắn Zalo Phúc Long
               </a>
             </div>
 

@@ -1,118 +1,96 @@
-"use client";
-
-import React, { useEffect, useState } from "react";
-import { useSearchParams } from "next/navigation";
-import SubLayout from "../subLayout";
-import Footer from "../components/footer";
-import TechniqueList from "../components/technique/techniqueList";
-import Paginate from "../components/paginate";
+import Link from "next/link";
+import { Search } from "lucide-react";
+import { currentCustomer } from "../shop/customer-session";
+import MemberGate from "./MemberGate";
+import { Frame } from "../shop/Storefront";
+import { SectionIntro } from "../components/SectionIntro";
 import { technique } from "../data/technique";
 import { techniqueV2 } from "../data/techniqueV2";
-import { slugify } from "@/app/lib/slugify";
-import TechniqueSearch from "../components/technique/techniqueSearch";
-import TechniqueHighlight from "../components/technique/techniqueHighlight";
-
-export default function TechniquePage() {
-  const searchParams = useSearchParams();
-  const type = searchParams.get("type") || "";
-
-  // ====== STATE ======
-  const [darkMode, setDarkMode] = useState(false);
-  const [currentPage, setCurrentPage] = useState(1);
-  const itemsPerPage = 6; // 👈 số bài mỗi trang (sau 5 bài highlight)
-
-  const search = searchParams.get("search") || "";
-
-  // ✅ Lọc bài viết theo type + search
-  const tes = [...techniqueV2, ...technique];
-  const filteredTechnique = tes
-    .filter((item) => {
-      const matchType = type
-        ? Array.isArray(item.type)
-          ? item.type.includes(type)
-          : item.type === type
-        : true;
-
-      const matchSearch = search
-        ? item.title.toLowerCase().includes(search.toLowerCase()) ||
-          item.writer.toLowerCase().includes(search.toLowerCase()) ||
-          item.banner.title.toLowerCase().includes(search.toLowerCase()) ||
-          item.tag.some((t) => t.toLowerCase().includes(search.toLowerCase()))
-        : true;
-
-      return matchType && matchSearch;
-    })
-    .sort((a, b) => b.id - a.id);
-
-  // ====== TÍNH PHÂN TRANG ======
-  const totalItems =
-    filteredTechnique.length > 5 ? filteredTechnique.length - 5 : 0;
-  const totalPages = Math.ceil(totalItems / itemsPerPage);
-
-  // Dữ liệu hiển thị theo trang (sau 5 bài highlight)
-  const startIdx = 7 + (currentPage - 1) * itemsPerPage;
-  const endIdx = startIdx + itemsPerPage;
-  const paginatedTechnique = filteredTechnique.slice(startIdx, endIdx);
-
-  // ====== DARK MODE ======
-  useEffect(() => {
-    const storedTheme = localStorage.getItem("theme");
-    setDarkMode(storedTheme === "dark");
-
-    const handleThemeChange = () => {
-      const newTheme = localStorage.getItem("theme");
-      setDarkMode(newTheme === "dark");
-    };
-
-    window.addEventListener("themeChange", handleThemeChange);
-    return () => window.removeEventListener("themeChange", handleThemeChange);
-  }, []);
-
-  return (
-    <>
-      <SubLayout>
-        <div
-          className={`pt-[165px] px-4 md:px-8 max-w-7xl mx-auto transition-colors duration-300 ${
-            darkMode ? "bg-black text-white" : "bg-white text-black"
-          }`}
-        >
-          <TechniqueSearch />
-          {/* TechniqueCategories - coming */}
-          {/* <div className="h-20" /> */}
-
-          <div className="pt-[40px]">
-            {filteredTechnique.length > 0 ? (
-              <>
-                {/* ====== 5 BÀI HIGHLIGHT ====== */}
-                <TechniqueHighlight
-                  data={filteredTechnique.slice(0, 7)}
-                  darkMode={darkMode}
-                />
-
-                {/* ====== DANH SÁCH CÒN LẠI (PHÂN TRANG) ====== */}
-                <TechniqueList data={paginatedTechnique} />
-              </>
-            ) : (
-              <p className="text-center text-gray-500 mt-10">
-                Không có bài viết kỹ thuật nào.
-              </p>
-            )}
-
-            {/* ====== PAGINATION ====== */}
-            {totalPages > 1 && (
-              <div className="mt-8 flex justify-center">
-                <Paginate
-                  currentPage={currentPage}
-                  totalPages={totalPages}
-                  onPageChange={(page) => setCurrentPage(page)}
-                />
-              </div>
-            )}
-          </div>
-        </div>
-      </SubLayout>
-
-      <Footer />
-    </>
-  );
+import { slugify } from "../lib/slugify";
+import { photo } from "../shop/model";
+export default function Page({
+	searchParams,
+}: { searchParams: { search?: string; type?: string; page?: string } }) {
+	if (!currentCustomer()) return <MemberGate />;
+	const search = String(searchParams.search || "")
+			.trim()
+			.slice(0, 100),
+		type = String(searchParams.type || "");
+	const matches = [...techniqueV2, ...technique]
+		.filter(
+			(t) =>
+				(!type || [t.type].flat().includes(type)) &&
+				[t.title, t.writer, t.banner.title, ...t.tag]
+					.join(" ")
+					.toLocaleLowerCase("vi")
+					.includes(search.toLocaleLowerCase("vi")),
+		)
+		.sort((a, b) => b.id - a.id);
+	const pages = Math.ceil(matches.length / 9),
+		page = Math.min(
+			pages || 1,
+			Math.max(1, parseInt(searchParams.page || "1", 10) || 1),
+		);
+	return (
+		<Frame>
+			<SectionIntro
+				label="Kỹ thuật"
+				title="Thư viện kỹ thuật"
+				description="Hướng dẫn bảo dưỡng, thông số sản phẩm và kiến thức thực hành cho cửa hàng xe máy."
+			/>
+			<div className="shop-width shop-section">
+				<div className="shop-results">
+					<strong>{matches.length} bài viết</strong>
+					<form action="/technique" className="shop-search">
+						<Search size={18} />
+						<input
+							aria-label="Tìm bài kỹ thuật"
+							name="search"
+							defaultValue={search}
+							type="search"
+							placeholder="Tìm tài liệu…"
+						/>
+						{type && <input type="hidden" name="type" value={type} />}
+						<button>Tìm</button>
+					</form>
+				</div>
+				<div className="shop-reading">
+					{matches.slice((page - 1) * 9, page * 9).map((t) => (
+						<Link
+							key={slugify(t.title)}
+							href={"/technique/" + slugify(t.title)}
+						>
+							<img src={photo(t.banner.image, 600)} alt="" loading="lazy" />
+							<small>
+								{t.writer} · {t.time}
+							</small>
+							<h2>{t.title}</h2>
+							<p>{t.banner.title}</p>
+						</Link>
+					))}
+				</div>
+				{!matches.length && <p>Không tìm thấy tài liệu phù hợp.</p>}
+				{pages > 1 && (
+					<nav className="shop-pages" aria-label="Trang bài kỹ thuật">
+						{Array.from({ length: pages }, (_, i) => (
+							<Link
+								key={i}
+								aria-current={i + 1 === page ? "page" : undefined}
+								href={
+									"/technique?" +
+									new URLSearchParams({
+										...(search ? { search } : {}),
+										...(type ? { type } : {}),
+										page: String(i + 1),
+									})
+								}
+							>
+								{i + 1}
+							</Link>
+						))}
+					</nav>
+				)}
+			</div>
+		</Frame>
+	);
 }

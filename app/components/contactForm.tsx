@@ -42,7 +42,7 @@ export default function ContactForm() {
   };
 
   return (
-    <div className="w-[90%] md:w-[600px] bg-gradient-to-br from-[#0B0B2D] via-[#0F1A45] to-[#1A2B6D] p-8 shadow-2xl rounded-lg relative">
+    <div className="shop-contact-form w-[90%] md:w-[600px] bg-[#102f65] p-6 sm:p-8 rounded-lg relative">
       <h2 className="text-center text-lg font-bold mb-6 text-white">
         LIÊN HỆ VỚI CHÚNG TÔI
       </h2>
@@ -50,9 +50,10 @@ export default function ContactForm() {
       <form onSubmit={handleSubmit} className="flex flex-col gap-4">
         {/* Email */}
         <div>
-          <label className="block text-sm mb-1 text-white">EMAIL:</label>
+          <label htmlFor="contact-email" className="block text-sm mb-1 text-white">Email</label>
           <input
             type="email"
+            id="contact-email" autoComplete="email"
             name="email"
             className="w-full rounded-md px-3 py-2 bg-white/10 border border-white/20 text-white 
                        placeholder-gray-300 backdrop-blur-sm focus:outline-none focus:ring-2 
@@ -64,10 +65,11 @@ export default function ContactForm() {
 
         {/* SĐT */}
         <div>
-          <label className="block text-sm mb-1 text-white">SĐT:</label>
+          <label htmlFor="contact-phone" className="block text-sm mb-1 text-white">Số điện thoại</label>
           <input
             type="text"
             name="phone"
+            id="contact-phone" autoComplete="tel"
             className="w-full rounded-md px-3 py-2 bg-white/10 border border-white/20 text-white 
                        placeholder-gray-300 backdrop-blur-sm focus:outline-none focus:ring-2 
                        focus:ring-[#0054A6]"
@@ -77,10 +79,11 @@ export default function ContactForm() {
 
         {/* Địa chỉ */}
         <div>
-          <label className="block text-sm mb-1 text-white">Đ/C:</label>
+          <label htmlFor="contact-address" className="block text-sm mb-1 text-white">Địa chỉ</label>
           <input
             type="text"
             name="address"
+            id="contact-address" autoComplete="street-address"
             className="w-full rounded-md px-3 py-2 bg-white/10 border border-white/20 text-white 
                        placeholder-gray-300 backdrop-blur-sm focus:outline-none focus:ring-2 
                        focus:ring-[#0054A6]"
@@ -90,10 +93,11 @@ export default function ContactForm() {
 
         {/* Nội dung */}
         <div>
-          <label className="block text-sm mb-1 text-white">NỘI DUNG:</label>
+          <label htmlFor="contact-message" className="block text-sm mb-1 text-white">Nội dung cần tư vấn</label>
           <textarea
             rows={4}
             name="message"
+            id="contact-message"
             className="w-full rounded-md px-3 py-2 bg-white/10 border border-white/20 text-white 
                        placeholder-gray-300 backdrop-blur-sm focus:outline-none focus:ring-2 
                        focus:ring-[#0054A6]"
