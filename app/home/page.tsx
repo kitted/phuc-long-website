@@ -7,10 +7,11 @@ import {
 	ListChecks,
 	ShoppingBag,
 } from "lucide-react";
-import { Frame, SectionTitle, Categories, ItemCards } from "../shop/Storefront";
+import { Frame, SectionTitle, Categories } from "../shop/Storefront";
 import { catalog } from "../shop/catalog";
-import { itemUrl } from "../shop/model";
+import FeaturedProducts from "./FeaturedProducts";
 import CommunityDetails from "./CommunityDetails";
+import HomeMotion from "./HomeMotion";
 import "./home-motion.css";
 
 export const metadata = {
@@ -21,7 +22,6 @@ export const metadata = {
 };
 export default async function Home() {
 	const { categories, items } = await catalog();
-	const hero = items.find((p) => p.slug === "mco-plusex-scooter-10w40");
 	const priority = ["dau-nhon", "bo-thang", "nhong-xich", "ac-quy"];
 	const featured = priority
 		.map((c) => items.find((p) => p.category === c))
@@ -29,9 +29,10 @@ export default async function Home() {
 	const picks = [
 		...featured,
 		...items.filter((p) => !featured.includes(p)),
-	].slice(0, 4);
+	];
 	return (
 		<Frame>
+			<HomeMotion>
 			<section className="shop-hero">
 				<div className="shop-width shop-hero-grid">
 					<div className="shop-hero-copy">
@@ -55,9 +56,9 @@ export default async function Home() {
 						</div>
 					</div>
 					<Link
-						href={hero ? itemUrl(hero) : "/product"}
+						href={categories.some(c => c.slug === "dau-nhon") ? "/product/dau-nhon" : "/product"}
 						className="shop-hero-plate"
-						aria-label="Khám phá dầu nhớt PlusEx Scooter"
+						aria-label="Khám phá các dòng dầu nhớt PlusEx"
 					>
 						<span className="plate-top">
 							PLUSEX <i>/</i> LUBRICANTS
@@ -65,19 +66,17 @@ export default async function Home() {
 						<span aria-hidden="true" className="plate-watermark">
 							4T
 						</span>
-						<img
-							src="/plusex-scooter-10w40.webp"
-							alt="Chai dầu nhớt PlusEx Scooter SAE 10W-40, dung tích 0,8 lít"
-							width={840}
-							height={600}
-							fetchPriority="high"
-						/>
+						<span className="home-oil-trio" aria-hidden="true">
+							<img src="/plusex-15w40.webp" alt="" />
+							<img src="/plusex-scooter-hero.webp" alt="" fetchPriority="high" />
+							<img src="/plusex-20w50.webp" alt="" />
+						</span>
 						<span className="plate-base">
 							<span>
-								<small>DẦU NHỚT XE TAY GA</small>
-								<strong>PlusEx Scooter</strong>
+								<small>BỘ SƯU TẬP DẦU NHỚT</small>
+								<strong>PlusEx 4T</strong>
 							</span>
-							<b>SAE 10W-40</b>
+							<b>15W-40 · 10W-40 · 20W-50</b>
 						</span>
 					</Link>
 				</div>
@@ -100,7 +99,7 @@ export default async function Home() {
 					})}
 				</div>
 			</div>
-			<section className="shop-width shop-section">
+			<section className="shop-width shop-section" data-home-scene="circuit">
 				<SectionTitle
 					kicker="01 / CATALOGUE"
 					title="Tìm theo danh mục"
@@ -108,7 +107,7 @@ export default async function Home() {
 				/>
 				<Categories categories={categories} />
 			</section>
-			<section className="shop-wash">
+			<section className="shop-wash" data-home-scene="deck">
 				<div className="shop-width shop-section">
 					<SectionTitle
 						kicker="02 / SẢN PHẨM"
@@ -116,10 +115,10 @@ export default async function Home() {
 						href="/product"
 						link="Đến cửa hàng"
 					/>
-					<ItemCards items={picks} categories={categories} />
+					<FeaturedProducts items={picks} categories={categories} />
 				</div>
 			</section>
-			<section className="shop-width shop-section">
+			<section className="shop-width shop-section" data-home-scene="optics">
 				<SectionTitle kicker="03 / CHUYÊN ĐỀ" title="Bố thắng PlusEx & Macan" />
 				<div className="shop-features">
 					<Link href="/landing/plusex/bo-dum">
@@ -156,7 +155,7 @@ export default async function Home() {
 					</Link>
 				</div>
 			</section>
-			<section className="shop-width shop-section shop-company">
+			<section className="shop-width shop-section shop-company" data-home-scene="network">
 				<SectionTitle
 					kicker="04 / PHÚC LONG"
 					title="Đồng hành cùng cửa hàng xe máy"
@@ -169,6 +168,7 @@ export default async function Home() {
 				</p>
 				<CommunityDetails />
 			</section>
+			</HomeMotion>
 		</Frame>
 	);
 }
