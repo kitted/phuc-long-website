@@ -91,9 +91,12 @@ async function openStore({ beRoot, uri, dbName, scope, rows }) {
 				allowed = [snake, cls.toLowerCase()];
 			if (!allowed.includes(name))
 				throw Error("Unexpected website namespace for " + cls);
-			const found = await db
-				.listCollections({ name: { $in: allowed } })
-				.toArray();
+			// Atlas can reject $in in listCollections filters. Inspect each exact
+			// allowlisted name so a second/ambiguous namespace still blocks apply.
+			const found = [];
+			for (const candidate of allowed) {
+				found.push(...await db.listCollections({ name: candidate }).toArray());
+			}
 			if (
 				found.length !== 1 ||
 				found[0].name !== name ||
