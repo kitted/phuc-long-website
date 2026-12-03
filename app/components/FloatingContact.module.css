@@ -1,0 +1,58 @@
+.dial {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 9999;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.channel, .bubble, .hold {
+  position: absolute;
+  inset: 0 auto auto 0;
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 56px;
+  height: 56px;
+  padding: 0;
+  border: 1px solid #ffffff85;
+  border-radius: 50%;
+  background: #123b80;
+  color: white;
+  box-shadow: 0 4px 16px #0a244242;
+}
+.channel {
+  cursor: grab;
+  touch-action: none;
+  transform: translate(var(--shift-x, 0), var(--shift-y, 0));
+  transition: transform .22s cubic-bezier(.2,.7,.2,1), opacity .14s;
+}
+.channel:active, .hold:active { cursor: grabbing; }
+.channel[data-channel="0"] { background: white; }
+.channel[data-channel="1"] { background: #1764c0; }
+.hold::before {
+  content: ""; position: absolute; inset: 0;
+  border: 2px solid #3985d7; border-radius: inherit;
+  pointer-events: none; animation: ripple 2.7s ease-out infinite;
+}
+.channel img { width: 34px; height: 34px; object-fit: contain; pointer-events: none; }
+.hold {
+  background: white; color: #123b80; border-color: #b7c9e3;
+  cursor: grab; touch-action: none;
+}
+.bubble {
+  pointer-events: none; opacity: 0;
+  transition: opacity .12s;
+}
+.dial[data-folded="true"] .bubble { opacity: 1; }
+.dial[data-folded="true"] .channel { transform: translate(0, 0) scale(.9); opacity: 0; pointer-events: none; }
+.dial[data-folded="true"] .hold { opacity: 0; pointer-events: none; }
+.dial :is(a, button):focus-visible { outline: 3px solid #eaab35; outline-offset: -4px; }
+.tray { position: absolute; display: flex; overflow: auto; overscroll-behavior: contain; }
+.tray .channel { position: static; flex: none; transform: none; }
+@keyframes ripple { from { transform: scale(1); opacity: .5; } 75%, to { transform: scale(1.32); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .channel, .bubble { transition: none; }
+  .hold::before { animation: none; opacity: 0; }
+}

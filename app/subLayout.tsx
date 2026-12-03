@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { Navigation } from "./components/nav";
 import { CartProvider } from "./shop/cart";
+import FloatingContact from "./components/FloatingContact";
 
 function SubLayout({ children }: { children: React.ReactNode }) {
   const [darkMode, setDarkMode] = useState(false);
@@ -24,6 +25,7 @@ function SubLayout({ children }: { children: React.ReactNode }) {
     <CartProvider><div className="main-site" data-site-theme={darkMode ? "dark" : "light"}>
       <Navigation />
       <div id="site-content" tabIndex={-1} className="main-site-content">{children}</div>
+      <FloatingContact />
     </div></CartProvider>
   );
 }

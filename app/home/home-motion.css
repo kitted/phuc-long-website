@@ -174,7 +174,7 @@
 .home-banner-stage {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 16 / 8.3;
+  aspect-ratio: 3.6 / 1;
   overflow: hidden;
   background: radial-gradient(ellipse at 55% 40%, #1d4d82, #091b33 75%);
   touch-action: pan-y;
@@ -186,7 +186,7 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: clamp(.45rem, 2vw, 1.25rem);
+  padding: clamp(.25rem, .7vw, .5rem);
   opacity: 0;
   transform: scale(1.035);
   transition: opacity .65s ease, transform .95s var(--home-ease);
