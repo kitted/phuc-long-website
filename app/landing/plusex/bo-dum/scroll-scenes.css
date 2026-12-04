@@ -1,0 +1,146 @@
+.plusex-drum {
+  --brake-ease: cubic-bezier(.2, .72, .25, 1);
+  --brake-glow: rgb(236 45 53 / .16);
+  --brake-grid: rgb(255 255 255 / .075);
+}
+
+.plusex-drum .brake-atmosphere {
+  position: relative;
+  isolation: isolate;
+}
+
+.plusex-drum .brake-atmosphere::before,
+.plusex-drum .brake-atmosphere::after,
+.plusex-drum .brake-hero-light {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.plusex-drum .brake-atmosphere::before {
+  content: "";
+  z-index: -1;
+  background:
+    radial-gradient(ellipse at 84% 0%, var(--brake-glow), transparent 52%),
+    linear-gradient(135deg, rgb(128 145 164 / .08), transparent 72%);
+}
+
+.plusex-drum .brake-atmosphere::after {
+  content: "";
+  z-index: -1;
+  background-image:
+    linear-gradient(to right, var(--brake-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--brake-grid) 1px, transparent 1px);
+  background-size: 52px 52px;
+  -webkit-mask-image: radial-gradient(ellipse 72% 58% at 84% 4%, black, transparent 92%);
+  mask-image: radial-gradient(ellipse 72% 58% at 84% 4%, black, transparent 92%);
+}
+
+.plusex-drum .brake-atmosphere-light {
+  --brake-glow: rgb(220 38 38 / .075);
+  --brake-grid: rgb(64 75 88 / .1);
+}
+
+.plusex-drum .brake-hero {
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.plusex-drum .brake-hero-light {
+  background:
+    radial-gradient(ellipse at 88% 18%, rgb(255 69 55 / .27), transparent 57%),
+    linear-gradient(112deg, transparent 54%, rgb(245 77 60 / .11) 66%, transparent 77%);
+  opacity: .78;
+}
+
+.plusex-drum .brake-feature-card {
+  background: linear-gradient(145deg, #252027, #151519 72%);
+  box-shadow: 0 12px 32px rgb(0 0 0 / .25);
+}
+
+.plusex-drum .brake-gallery {
+  --brake-glow: rgb(236 45 53 / .19);
+}
+
+.plusex-drum .brake-gallery-story:target {
+  border-top-color: #fb7185;
+}
+
+.plusex-drum .brake-photo-frame {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / .2), 0 15px 42px rgb(0 0 0 / .26);
+}
+
+.plusex-drum .brake-photo-frame::after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 0 2px rgb(248 113 113 / .85);
+  opacity: 0;
+}
+
+.plusex-drum .brake-photo-frame:focus-visible::after,
+.plusex-drum .brake-photo-frame:hover::after {
+  opacity: 1;
+}
+
+/* Content stays readable before hydration and when motion is disabled. */
+@media (prefers-reduced-motion: no-preference) {
+  .plusex-drum .brake-hero-light {
+    animation: brake-light-in 2.8s var(--brake-ease) both;
+  }
+
+  .plusex-drum .brake-hero-copy > * {
+    animation: brake-rise .66s var(--brake-ease) backwards;
+  }
+
+  .plusex-drum .brake-hero-copy > :nth-child(2) { animation-delay: 45ms; }
+  .plusex-drum .brake-hero-copy > :nth-child(3) { animation-delay: 90ms; }
+  .plusex-drum .brake-hero-copy > :nth-child(4) { animation-delay: 135ms; }
+  .plusex-drum .brake-hero-copy > :nth-child(5) { animation-delay: 180ms; }
+  .plusex-drum [data-reveal-ready] {
+    transition:
+      opacity .65s var(--brake-ease),
+      translate .75s var(--brake-ease),
+      scale .75s var(--brake-ease),
+      transform .26s var(--brake-ease);
+  }
+  .plusex-drum [data-reveal-ready]:not([data-entered]) {
+    opacity: .12;
+    translate: 0 28px;
+  }
+  .plusex-drum [data-reveal-ready][data-reveal="frame"]:not([data-entered]) {
+    translate: 0 32px;
+    scale: .965;
+  }
+  .plusex-drum [data-reveal-ready][data-reveal="step"]:not([data-entered]) {
+    translate: -16px 0;
+  }
+  .plusex-drum [data-reveal-ready][data-reveal="card"]:nth-child(2) { transition-delay: 55ms; }
+  .plusex-drum [data-reveal-ready][data-reveal="card"]:nth-child(3) { transition-delay: 110ms; }
+  .plusex-drum [data-reveal-ready][data-reveal="card"]:nth-child(4) { transition-delay: 165ms; }
+  .plusex-drum [data-reveal-ready]:focus-within {
+    opacity: 1;
+    translate: none;
+    scale: none;
+    transition: none;
+  }
+  .plusex-drum .brake-photo-frame::after { transition: opacity .24s ease; }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .plusex-drum .brake-photo-frame img { transition: transform .5s var(--brake-ease); }
+  .plusex-drum .brake-photo-frame:hover img { transform: scale(1.035); }
+  .plusex-drum .brake-feature-card:not([data-reveal-ready]) { transition: transform .26s var(--brake-ease); }
+  .plusex-drum .brake-feature-card:hover { transform: translateY(-4px); }
+}
+
+@keyframes brake-light-in {
+  from { opacity: .34; transform: translateX(3%) scale(1.05); }
+  to { opacity: .78; transform: none; }
+}
+@keyframes brake-rise {
+  from { opacity: .78; translate: 0 14px; }
+  to { opacity: 1; translate: 0; }
+}

@@ -7,6 +7,7 @@ import { MouseEvent, useEffect, useState } from "react";
 const navItems = [
   { label: "Vấn đề", href: "#van-de" },
   { label: "Sản phẩm", href: "#thong-tin-san-pham" },
+  { label: "Hình ảnh", href: "#hinh-anh" },
   { label: "Hướng dẫn", href: "#huong-dan" },
   { label: "Gói test", href: "#goi-test" },
   { label: "FAQ", href: "#faq" },
@@ -26,7 +27,8 @@ export default function LandingHeader() {
 
   const navigate = (event: MouseEvent<HTMLAnchorElement>, href: string) => {
     event.preventDefault();
-    document.querySelector(href)?.scrollIntoView({ behavior: "smooth", block: "start" });
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.querySelector(href)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     window.history.replaceState(null, "", href);
     setOpen(false);
   };
