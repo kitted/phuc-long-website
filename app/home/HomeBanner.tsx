@@ -6,6 +6,22 @@ import { bannerImages } from "../components/banner";
 import { photo } from "../shop/model";
 import { useRotation } from "./Rotation";
 
+// Bounds of the non-transparent pixels in the versioned originals (not a
+// centre crop). Never apply another artwork's bounds to a replacement file.
+const artworkBounds: Record<string, [number, number, number]> = {
+  "v1764319674/WWW.PHUTUNGDAUNHOT.COM_8_rg0ifr.png": [111, 1920, 503],
+  "v1764320763/WWW.PHUTUNGDAUNHOT.COM_10_prmugy.png": [111, 1920, 503],
+  "v1763112438/banner2_enryjr.png": [112, 1920, 501],
+  "v1764320232/WWW.PHUTUNGDAUNHOT.COM_9_wg8kxk.png": [108, 1920, 509],
+  "v1763647189/banner3_au7lgl.png": [111, 1917, 502],
+};
+function artwork(src: string) {
+  const bounds = artworkBounds[src.split("/image/upload/")[1]];
+  if (!bounds) return photo(src, 1600);
+  const [y, width, height] = bounds;
+  return src.replace("/image/upload/", `/image/upload/c_crop,g_north_west,x_0,y_${y},w_${width},h_${height}/c_limit,w_1600/f_auto,q_auto/`);
+}
+
 export default function HomeBanner() {
   const [hovered, setHovered] = useState(false);
   const [focused, setFocused] = useState(false);
@@ -49,7 +65,7 @@ export default function HomeBanner() {
       <div className="home-banner-stage" onPointerDown={startSwipe} onPointerUp={endSwipe} onPointerCancel={() => { gesture.current = null; }}>
         {bannerImages.map((src, position) => (
           <div key={src} className="home-banner-slide" data-active={position === index} aria-hidden={position !== index}>
-            <img src={photo(src,1100)} alt={`Ấn phẩm sản phẩm Phúc Long · ${position + 1}`} draggable={false} decoding={position === 0 ? "auto" : "async"} />
+            <img src={artwork(src)} alt={`Ấn phẩm sản phẩm Phúc Long · ${position + 1}`} draggable={false} decoding={position === 0 ? "auto" : "async"} />
           </div>
         ))}
       </div>

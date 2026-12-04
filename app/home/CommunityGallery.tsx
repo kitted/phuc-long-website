@@ -25,11 +25,12 @@ const groups = [
 ];
 
 export default function CommunityGallery() {
-	const size = 4;
+	// Move a row at a time so even the eight-photo collection keeps rotating.
+	const stride = 4;
 	// Step through both collections together, wrapping each at its own length.
 	const count = groups.reduce((period, { images }) => {
 		const gcd = (a: number, b: number): number => b ? gcd(b, a % b) : a;
-		const pages = images.length / gcd(images.length, size);
+		const pages = images.length / gcd(images.length, stride);
 		return period * pages / gcd(period, pages);
 	}, 1);
 	const rotation = useRotation(count);
@@ -37,8 +38,8 @@ export default function CommunityGallery() {
 		{groups.map(({ title, images }) => <section key={title}>
 			<h3>{title}</h3>
 			<div className="home-gallery-grid" key={rotation.index}>
-				{Array.from({ length: size }, (_, i) => {
-					const pos = (rotation.index * size + i) % images.length;
+				{Array.from({ length: Math.min(8, images.length) }, (_, i) => {
+					const pos = (rotation.index * stride + i) % images.length;
 					return <img key={pos} src={photo(images[pos], 480)} alt={title + " Phúc Long · ảnh " + (pos + 1)} loading="lazy" decoding="async" width={400} height={300}/>;
 				})}
 			</div>

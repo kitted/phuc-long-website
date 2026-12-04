@@ -98,6 +98,12 @@
 @keyframes home-brand-shift { from { translate: 3% 0; opacity: .8; } 40%,100% { translate: 0; opacity: 1; } }
 @keyframes home-form-frame { 0%,100% { box-shadow: inset 0 0 0 1px transparent; } 32% { box-shadow: inset 0 0 0 1px #83bcff, 0 8px 24px #173c791a; } }
 
+.home-showcase { min-width: 0; }
+.home-showcase-stack { display: grid; }
+.home-showcase-stack .shop-hero-plate { grid-area: 1 / 1; width: 100%; opacity: 0; visibility: hidden; transition: opacity .4s ease, visibility 0s .4s; pointer-events: none; }
+.home-showcase-stack .shop-hero-plate[data-active="true"] { opacity: 1; visibility: visible; pointer-events: auto; transition-delay: 0s; z-index: 1; }
+.home-parts-set { position: absolute; inset: 2.7rem 5% 4.25rem; display: flex; gap: 2%; justify-content: center; align-items: center; }
+.shop-hero-plate .home-parts-set img { position: static; flex: 1 1 0; min-width: 0; width: 0; height: 100%; object-fit: contain; }
 .home-oil-trio {
   position: absolute;
   inset: 2.6rem 9% 4.2rem;
@@ -142,6 +148,7 @@
 .home-gallery-grid img { width: 100%; height: auto; aspect-ratio: 4/3; object-fit: cover; border-radius: .6rem; background: var(--site-panel); }
 @media (max-width: 680px) {
   .home-gallery-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .home-gallery-grid img:nth-child(n+5) { display: none; }
   .home-oil-trio { inset: 1.9rem 6% 3.7rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -174,7 +181,7 @@
 .home-banner-stage {
   position: relative;
   isolation: isolate;
-  aspect-ratio: 3.6 / 1;
+  aspect-ratio: 1920 / 509;
   overflow: hidden;
   background: radial-gradient(ellipse at 55% 40%, #1d4d82, #091b33 75%);
   touch-action: pan-y;
@@ -186,13 +193,12 @@
   inset: 0;
   display: grid;
   place-items: center;
-  padding: clamp(.25rem, .7vw, .5rem);
+  grid-template: minmax(0,1fr) / minmax(0,1fr);
   opacity: 0;
-  transform: scale(1.035);
   transition: opacity .65s ease, transform .95s var(--home-ease);
   pointer-events: none;
 }
-.home-banner-slide[data-active="true"] { opacity: 1; transform: scale(1); z-index: 1; }
+.home-banner-slide[data-active="true"] { opacity: 1; z-index: 1; }
 .home-banner-slide img {
   width: 100%;
   height: 100%;

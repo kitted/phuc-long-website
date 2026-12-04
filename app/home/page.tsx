@@ -12,6 +12,7 @@ import { catalog } from "../shop/catalog";
 import FeaturedProducts from "./FeaturedProducts";
 import CommunityDetails from "./CommunityDetails";
 import HomeMotion from "./HomeMotion";
+import HeroShowcase from "./HeroShowcase";
 import "./home-motion.css";
 
 export const metadata = {
@@ -55,30 +56,7 @@ export default async function Home() {
 							</Link>
 						</div>
 					</div>
-					<Link
-						href={categories.some(c => c.slug === "dau-nhon") ? "/product/dau-nhon" : "/product"}
-						className="shop-hero-plate"
-						aria-label="Khám phá các dòng dầu nhớt PlusEx"
-					>
-						<span className="plate-top">
-							PLUSEX <i>/</i> LUBRICANTS
-						</span>
-						<span aria-hidden="true" className="plate-watermark">
-							4T
-						</span>
-						<span className="home-oil-trio" aria-hidden="true">
-							<img src="/plusex-15w40.webp" alt="" />
-							<img src="/plusex-scooter-hero.webp" alt="" fetchPriority="high" />
-							<img src="/plusex-20w50.webp" alt="" />
-						</span>
-						<span className="plate-base">
-							<span>
-								<small>BỘ SƯU TẬP DẦU NHỚT</small>
-								<strong>PlusEx 4T</strong>
-							</span>
-							<b>15W-40 · 10W-40 · 20W-50</b>
-						</span>
-					</Link>
+					<HeroShowcase categories={categories.map(c => c.slug)} />
 				</div>
 			</section>
 			<div className="shop-service">
