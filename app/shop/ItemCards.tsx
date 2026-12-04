@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Package } from "lucide-react";
 import { AddButton } from "./cart";
-import { Category, Item, itemUrl, money, photo } from "./model";
+import { Category, Item, itemUrl, money, productPhoto } from "./model";
 
 export function ItemCards({
 	items,
@@ -19,7 +19,7 @@ export function ItemCards({
 					>
 						{p.image ? (
 							<img
-								src={photo(p.image, 520)}
+								src={productPhoto(p.image, 520)}
 								width={400}
 								height={300}
 								alt=""

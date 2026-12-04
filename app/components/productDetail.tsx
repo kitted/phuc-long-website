@@ -8,7 +8,7 @@ import {
 } from "react";
 import { useRouter } from "next/navigation";
 import { AddButton } from "../shop/cart";
-import { Item, money, photo } from "../shop/model";
+import { Item, money, productPhoto } from "../shop/model";
 
 type ProductDetailProps = {
   product: Record<string, any>;
@@ -128,9 +128,9 @@ export default function ProductDetail({ product, item }: ProductDetailProps) {
                 onMouseLeave={handleMouseLeave}
               >
                 <img
-                  src={photo(mainImage, 900)}
+                  src={productPhoto(mainImage, 900)}
                   alt={product.title || "Product image"}
-                  className="max-h-full max-w-full object-contain"
+                  className="block h-full w-full object-contain object-center p-3"
                 />
 
                 {/* Vùng zoom (desktop + sau 2 giây hover) */}
@@ -138,7 +138,7 @@ export default function ProductDetail({ product, item }: ProductDetailProps) {
                   <div
                     className="hidden lg:block absolute top-1/2 -left-[180px] -translate-y-1/2 w-[360px] h-[360px] border border-gray-500 rounded-lg overflow-hidden shadow-xl bg-black/90 z-20"
                     style={{
-                      backgroundImage: `url(${mainImage})`,
+                      backgroundImage: `url(${productPhoto(mainImage, 1600)})`,
                       backgroundRepeat: "no-repeat",
                       backgroundSize: "300%",
                       backgroundPosition: zoomBackgroundPosition,
@@ -203,9 +203,9 @@ export default function ProductDetail({ product, item }: ProductDetailProps) {
                     }`}
                   >
                     <img
-                      src={img}
+                      src={productPhoto(img, 224)}
                       alt={`Thumb ${idx + 1}`}
-                      className="w-28 h-28 object-cover block"
+                      className="w-28 h-28 object-contain object-center block"
                     />
                   </button>
                 ))}
@@ -340,7 +340,7 @@ export default function ProductDetail({ product, item }: ProductDetailProps) {
               ×
             </button>
             <img
-              src={mainImage}
+              src={productPhoto(mainImage, 1600)}
               alt={product.title}
               className="max-w-full max-h-[90vh] object-contain rounded-lg"
             />

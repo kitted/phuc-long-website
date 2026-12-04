@@ -31,3 +31,13 @@ export function photo(src: string, width: number) {
 		  )
 		: src;
 }
+
+/** Use the full product photo for legacy catalogue URLs with a plain centre crop.
+ * Leave deliberate offsets, overlays, signed URLs and campaign artwork alone. */
+export function productPhoto(src: string, width: number) {
+	const original = src.replace(
+		/^(https:\/\/res\.cloudinary\.com\/(?:dkxb7klnn|drqacgi7a)\/image\/upload\/)c_crop(?:,(?:[wh]_\d+|ar_\d+:\d+))+\/(?=v\d+\/)/,
+		"$1",
+	);
+	return photo(original, width);
+}
